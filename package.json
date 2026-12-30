@@ -4,7 +4,7 @@
   "license": "MIT",
   "description": "A desktop home for your Claude Code sessions, on Windows",
   "author": "David Herzfeld",
-  "homepage": "https://github.com/bleichroeder/cora",
+  "homepage": "https://bleichroeder.github.io/cora/",
   "repository": {
     "type": "git",
     "url": "https://github.com/bleichroeder/cora.git"

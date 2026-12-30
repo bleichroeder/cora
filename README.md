@@ -4,7 +4,7 @@ Cora is an agentic development environment (ADE) for Claude Code on Windows. It 
 ones need you, and lets you answer them from your desktop or phone. Each session also gets a canvas of its own, where it
 can build pages to show you its work.
 
-[Download for Windows](https://github.com/bleichroeder/cora/releases/latest) · [Getting started](docs/guide/getting-started.md) · [Guide](docs/guide/) · [Security and privacy](docs/guide/security-and-privacy.md)
+[Website](https://bleichroeder.github.io/cora/) · [Download for Windows](https://github.com/bleichroeder/cora/releases/latest) · [Getting started](docs/guide/getting-started.md) · [Guide](docs/guide/) · [Security and privacy](docs/guide/security-and-privacy.md)
 
 ![Cora with four example sessions. On the left, one has finished and asks whether to open a merge request, with a Yes button; three are working. In the middle, a page the open session made, comparing search times before and after its fix. On the right, that session's transcript.](docs/images/sessions.png)
 
