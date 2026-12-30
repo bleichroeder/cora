@@ -1,0 +1,148 @@
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1>Keep all your Claude Code sessions moving</h1>
+<p class="lead">Cora is an agentic development environment (ADE) for Windows. It keeps track of every Claude Code session on your PC, shows which ones need you, and lets you reply from your desktop or phone.</p>
+<div class="acts"><a class="btn" href="{{download}}">Download for Windows</a><a class="btn quiet" href="guide/getting-started.html">Getting started</a></div>
+<p class="fine">Free and open source. Needs Windows 10 or 11 and <a href="https://claude.com/claude-code">Claude Code</a>.</p>
+<figure class="clip demo">
+<video class="shot" src="img/demo.mp4" poster="img/demo.webp" width="2040" height="1224" muted loop playsinline preload="auto" aria-label="Cora with four sessions. One asks to push a branch and is allowed from a card beside the list. Two finish with a question and are answered with Yes. Meanwhile the open session fills in its page of search times, from 1,840 to 210 milliseconds."></video>
+<button type="button" aria-label="Pause the video">Pause</button>
+</figure>
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>Answer without switching sessions</h2>
+<p>When a session stops on a permission prompt, a card opens beside its row. Allow it, edit the command first, or deny it with a reason. You stay in the session you were in.</p>
+<p>The prompt is also still in the terminal. Whichever you answer first counts.</p>
+<p><a href="guide/sessions.html">Working with sessions</a></p>
+</div>
+<img class="shot near-right" src="img/prompt.webp" width="1530" height="530" loading="lazy" alt="A permission prompt from one session, shown beside the session list while another session is open: git push, with Allow, Deny and More.">
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>Sessions coordinate with each other</h2>
+<p>Put sessions in one project and they can message each other. Here, two sessions work on different features and both need to test on the same dev environment. They work out who deploys first, and neither disturbs the other's test.</p>
+<p>A busy session gets a message when its turn ends. An idle one can be woken for it, with your OK or on its own if you allow that. You can read the whole conversation and join in.</p>
+<p><a href="guide/projects.html">Projects</a></p>
+</div>
+<div>
+<figure class="clip only-wide">
+<video class="shot" src="img/deploy.mp4" poster="img/deploy.webp" width="1440" height="770" muted loop playsinline preload="none" aria-label="Two sessions agree on who uses dev. Invoice export asks to deploy. Rate limits asks it to hold while a load test finishes, then hands dev over. Invoice export deploys, tests, and says dev is free."></video>
+<button type="button" aria-label="Pause the video">Pause</button>
+</figure>
+<figure class="clip only-narrow">
+<video class="shot" src="img/deploy-phone.mp4" poster="img/deploy-phone.webp" width="760" height="1336" muted loop playsinline preload="none" aria-label="Two sessions agree on who uses dev. Invoice export asks to deploy. Rate limits asks it to hold while a load test finishes, then hands dev over. Invoice export deploys, tests, and says dev is free."></video>
+<button type="button" aria-label="Pause the video">Pause</button>
+</figure>
+</div>
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>One list, sorted by what needs you</h2>
+<p>Every session on the PC is listed, including those you started in your own terminal. Sessions that have finished their turn wait at the top, longest wait first. If the reply ended in a question, you can answer it there.</p>
+<p>An idle session's row also says what is uncommitted, what is unpushed, and whether its work has reached the main branch.</p>
+</div>
+<div class="pair">
+<img class="shot" src="img/list.webp" width="600" height="868" loading="lazy" alt="The session list: one session under Waiting on you with its question and a Yes button, three working, one idle.">
+<dl>
+<dt class="need">needs you</dt><dd>Stopped on a permission prompt or a question</dd>
+<dt class="ask">asked</dt><dd>Finished, and its reply ended in a question</dd>
+<dt class="work">working</dt><dd>In a turn, with how long it has been going</dd>
+<dt>idle</dt><dd>Finished, with where its work stands in git</dd>
+</dl>
+</div>
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>Each session has a canvas</h2>
+<p>A session can write a page in HTML and JavaScript and keep it updated as it works: test results, a chart, a diagram, a working prototype. The canvas is called Flux.</p>
+<p>Pages run in a sandboxed frame that cannot read your files or call network APIs. They can load images from the web, and scripts, styles and fonts from a short list of public hosts.</p>
+<p><a href="guide/seeing-the-work.html">Seeing the work</a></p>
+</div>
+<img class="shot" src="img/flux.webp" width="1166" height="1000" loading="lazy" alt="A page made by a session: search response time before and after its fix, with bars for 1,000, 10,000 and 100,000 orders.">
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>Review what changed</h2>
+<p>Every file a session touched is listed with its diff, next to the task you gave it. You can ask Claude about a change from the diff.</p>
+</div>
+<img class="shot near-right" src="img/review.webp" width="1432" height="492" loading="lazy" alt="A diff of one file, with the session's task beside it.">
+</div></section>
+
+<section class="row phone"><div class="wrap">
+<div class="say">
+<h2>From a phone or tablet</h2>
+<p>A paired device gets the same sessions and prompts in a touch layout. It connects over your own Tailscale network, and the sessions keep running on the PC.</p>
+<p>This is off until you turn it on.</p>
+</div>
+<img class="shot" src="img/phone.webp" width="736" height="1720" loading="lazy" alt="The session list on a phone: one session needs an answer to a prompt, one asked a question, two are working.">
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>An agent that can watch the others</h2>
+<p>Cora has an optional agent: a Claude Code session with a view of all the rest. It counts toward your Claude usage like any other session, and it is off until you turn it on.</p>
+<p><a href="guide/cora.html">Cora, the assistant</a></p>
+</div>
+<div class="cols">
+<div><h3>What it does</h3><ul><li>Tells you what a session is doing, or what happened while you were out</li><li>Starts, messages and ends sessions when you ask</li><li>Shows a card and waits when an action is its own idea</li></ul></div>
+<div><h3>What it does not do</h3><ul><li>Answer a permission prompt</li><li>Edit files or run commands itself</li></ul></div>
+</div>
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say">
+<h2>How it works</h2>
+<p>Cora adds hooks to Claude Code's settings and reads its transcripts. It does not modify Claude Code. If you close Cora, sessions carry on as normal.</p>
+<p>The server listens on <code>127.0.0.1</code> and keeps its data in <code>%USERPROFILE%\.cora</code>. There is no Cora account and no telemetry.</p>
+<p><a href="guide/security-and-privacy.html">Security and privacy</a></p>
+</div>
+<div class="tw"><table>
+<thead><tr><th>Session started in</th><th>What you can do from Cora</th></tr></thead>
+<tbody>
+<tr><td>Cora</td><td>Everything. Its terminal runs in a separate process, so it survives Cora restarting or updating.</td></tr>
+<tr><td>Another terminal</td><td>Follow it, read its transcript and answer its prompts. To write to it from Cora, resume it there.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="row" id="install"><div class="wrap">
+<div class="say">
+<h2>Install</h2>
+<p>You need <a href="https://claude.com/claude-code">Claude Code</a> installed on Windows, not inside WSL.</p>
+<div class="acts"><a class="btn" href="{{download}}">Download for Windows</a></div>
+</div>
+<ol class="steps">
+<li>Run <code>Cora-Setup-&lt;version&gt;.exe</code>. It needs no admin rights. The installer is not code-signed yet, so Windows may warn you: choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>Setup checks for Claude Code and asks before adding its hooks. Your settings are backed up and your own hooks are left alone.</li>
+<li>Start a session in Cora, or carry on in your own terminal. Both appear in the list.</li>
+</ol>
+</div></section>
+
+<section class="row"><div class="wrap">
+<div class="say"><h2>Questions</h2></div>
+<div class="qs">
+<h3>What does it cost?</h3><p>Cora is free and MIT licensed. Sessions use your own Claude plan.</p>
+<h3>Does it run on macOS or Linux?</h3><p>No. It is Windows only.</p>
+<h3>Does it work with other coding agents?</h3><p>No. It works with Claude Code only.</p>
+<h3>What does it connect to?</h3><p>Jira, Slack, Gmail and GitLab, all optional. A Slack message or email written by a session waits for you to send it. See <a href="guide/integrations.html">Integrations</a>.</p>
+<h3>Can I build it from source?</h3><p>Yes. It is TypeScript: an Electron app, a Fastify server and a React client. See <a href="{{repo}}/blob/main/docs/development.md">Development</a>.</p>
+</div>
+</div></section>
+</main>
+<script>
+// Each clip plays while it is on screen, until someone pauses it. With reduced motion, only when asked.
+for (const f of document.querySelectorAll('.clip')) {
+  const v = f.querySelector('video'), b = f.querySelector('button');
+  let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = () => { b.textContent = held ? 'Play' : 'Pause'; b.setAttribute('aria-label', `${b.textContent} the video`); };
+  const play = () => v.play().catch(() => { held = true; show(); });
+  b.onclick = () => { held = !held; held ? v.pause() : play(); show(); };
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!held) play(); }, { threshold: 0.25 }).observe(f);
+  show();
+}
+</script>

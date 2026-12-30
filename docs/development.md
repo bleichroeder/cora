@@ -71,6 +71,7 @@ Then open `http://localhost:5173/auth?key=<key>`, with the key from the `ui-toke
 | `--tail`, `--host` | Also read transcripts, or run terminals in the terminal host |
 | `CORA_SIM_LITE=1` | A light simulation, for checking how something looks without loading the PC |
 | `CORA_SIM_SCENE=docs` | A quiet one for screenshots: four sessions that play once and hold still |
+| `CORA_SIM_SCENE=demo`, `deploy` | The scenes behind the website's clips, recorded with `site/record-demo.cjs` |
 | `CORA_SIM_WILD=1` | A busy one, with sessions fanning out wide and deep |
 
 Each simulated session has a stand-in terminal, so the composer, the permission mode and Stop work against it. Nothing

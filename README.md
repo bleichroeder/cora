@@ -21,6 +21,10 @@ Cora keeps track of that, so you can go from one session that needs you to the n
 **It is built around answering.** Starting ten agents is easy; keeping up with them is the work. Prompts, questions and
 finished turns from every session come to one place, and you can reply there without switching sessions.
 
+**Sessions coordinate with each other.** Sessions in the same [project](docs/guide/projects.md) can message each other.
+If two of them are on different features and both need the dev environment, they can work out who deploys first and tell
+each other when it is free. You can read the conversation and join in.
+
 **Every session has its own canvas, called Flux.** A session is not limited to text in a terminal. It can write a real
 page in HTML and JavaScript and keep it updated as it works: a plan that ticks itself off, test results, a chart, a
 diagram, a working prototype. Pages run in a sandboxed frame that cannot read your files or call network APIs. They can

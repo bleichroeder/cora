@@ -145,7 +145,7 @@ async function start() {
               onSent: (cb: (sid: string, text: string) => void) => void (simTerms.onPrompt = cb),
             }
           : {}),
-        repo: opt('sim-repo'), name: running.sim.name, journal: running.sim.journal, cora: running.sim.cora, live: running.live, show: running.sim.show }) : undefined;
+        repo: opt('sim-repo'), projects: running.projects, name: running.sim.name, journal: running.sim.journal, cora: running.sim.cora, live: running.live, show: running.sim.show }) : undefined;
   if (sim) seedInbox(running.inbox);
   if (!flag('no-open')) openBrowser(url);
   const shutdown = async (endTerminals = false) => {
