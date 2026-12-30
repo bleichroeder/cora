@@ -1,0 +1,117 @@
+/* The lock screen: a plain page in the app's own surfaces, Cora's orb at rest in the middle, your PIN under it. */
+:root { --cora: #818cf8; --cora-hi: color-mix(in srgb, var(--cora) 45%, #fff); --cora-dim: color-mix(in srgb, var(--cora) 42%, var(--nav)); }
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--ink2); font: 400 12px/1.45 var(--ui); user-select: none; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+/* no Windows title bar: the top strip moves the window (its buttons sit over the right end) */
+.win-drag { position: fixed; top: 0; left: 0; right: 0; height: 40px; z-index: 50; -webkit-app-region: drag; }
+
+/* a watchful frame: the corners of a viewfinder, in Cora's colour */
+
+#top { position: fixed; top: 60px; left: 40px; z-index: 2; display: flex; align-items: center; gap: 12px; }
+.word { color: var(--ink); font: 600 var(--fs-read) var(--ui); }
+.tag { display: inline-flex; align-items: center; gap: 7px; height: 22px; padding: 0 9px; border-radius: var(--r-1); background: var(--raise2); color: var(--ink2); font: 500 var(--fs-meta) var(--ui); }
+.tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--cora); }
+@keyframes lk-beat { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* under the orb: what this is, your PIN, the keypad */
+#ov { position: fixed; left: 50%; top: 61%; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 360px; transform: translateX(-50%); transition: opacity .5s, filter .5s; }
+#ov::before { content: ''; position: absolute; inset: -30px -100px -60px; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 85%, transparent), transparent); }
+h1 { margin: 0; color: var(--ink); font: 600 var(--fs-page)/1.2 var(--ui); letter-spacing: -.01em; }
+#sub { margin: 6px 0 22px; color: var(--ink3); font: 400 var(--fs-ui) var(--ui); text-align: center; }
+
+#pin { display: flex; gap: 14px; height: 14px; }
+#pin i { width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink4); transition: background .12s, border-color .12s, transform .12s, box-shadow .12s; }
+#pin i.on { border-color: var(--cora); background: var(--cora); }
+#pin.busy i.on { animation: lk-wait 0.9s ease-in-out infinite; }
+#pin.busy i:nth-child(2n) { animation-delay: .15s; }
+#pin.bad { animation: lk-shake .42s; }
+#pin.bad i { border-color: var(--need); background: var(--need); }
+@keyframes lk-wait { 50% { opacity: .35; } }
+@keyframes lk-shake { 15%, 55% { transform: translateX(-9px); } 35%, 75% { transform: translateX(9px); } 90% { transform: translateX(-3px); } }
+#msg { min-height: 18px; margin: 14px 0 0; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+#msg.bad { color: color-mix(in srgb, var(--need) 55%, #fff); }
+
+/* the keypad: there when the pointer moves, away when it rests (typing works either way) */
+#pad { display: grid; grid-template-columns: repeat(3, 56px); gap: 12px 18px; margin-top: 18px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .35s, transform .35s; }
+#pad.on { opacity: 1; transform: none; pointer-events: auto; }
+#pad button { width: 56px; height: 56px; border-radius: 50%; background: var(--raise); color: var(--ink); font: 500 var(--fs-page) var(--ui); transition: background .12s, box-shadow .12s, transform .08s; }
+#pad button:hover { background: var(--raise2); }
+#pad button:active { transform: scale(.96); background: var(--raise3); }
+#pad button.k { background: none; color: var(--ink3); font-size: var(--fs-label); }
+#pad button.k:hover { color: var(--ink); }
+#pad button:disabled { opacity: .35; cursor: default; }
+#pad .gap { visibility: hidden; }
+
+#foot { position: fixed; left: 40px; right: 40px; bottom: 30px; z-index: 2; display: flex; justify-content: space-between; align-items: center; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+#need { display: inline-flex; align-items: center; gap: 7px; }
+#need.on { color: color-mix(in srgb, var(--need) 45%, #fff); }
+#need.on::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--need); }
+
+/* opening: everything but the orb goes, and the orb comes forward */
+body.out #ov, body.out #top, body.out #foot { opacity: 0; transition: opacity .45s; }
+body.out #c { opacity: 0; transition: opacity .35s .55s; }
+@media (prefers-reduced-motion: reduce) { .tag i, #pin.busy i.on { animation: none; } #pin.bad { animation: none; } }
+/* a short window: a smaller keypad */
+body.short #sub { margin-bottom: 16px; }
+body.short #pad { grid-template-columns: repeat(3, 46px); gap: 8px 16px; margin-top: 12px; }
+body.short #pad button { width: 46px; height: 46px; font-size: 16px; }
+/* a touch screen: no hover look */
+body.touch #pad button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+body.touch #pad button:hover { background: var(--raise); }
+
+/* Cora in use elsewhere (?seat): its buttons under the keypad */
+#seat-acts { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; }
+#seat-acts button { height: 40px; padding: 0 20px; border-radius: var(--r-3); font: 600 var(--fs-ui) var(--ui); touch-action: manipulation; }
+#seat-acts .seat-go { background: var(--accent-solid); color: #fff; }
+#seat-acts .seat-off { height: 32px; color: var(--ink3); font-weight: 500; }
+#seat-acts .seat-off:hover { color: var(--ink); }
+
+/*
+ * A phone, a tablet, a small window (body.compact, set by lock.ts): the page is one column the browser lays out, top to
+ * bottom: the name, the orb's stage (whatever room is left: lock.ts aims the orb at it), the words, the PIN, the keypad,
+ * the clock. Nothing is placed by measuring, so nothing can land off the screen: the keys take a share of the visible
+ * height (dvh: what's left with the browser's bars showing), and the stage gives way first.
+ */
+#stage { display: none; }
+:root { --vh: 1vh; }
+@supports (height: 100dvh) { :root { --vh: 1dvh; } }
+body.compact {
+  --key: clamp(44px, min(calc(9 * var(--vh)), 19vw), 72px);
+  --gap: clamp(8px, calc(1.6 * var(--vh)), 14px);
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(84px, 1fr) auto auto; justify-items: center;
+  box-sizing: border-box; height: calc(100 * var(--vh));
+  padding: calc(14px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+}
+body.compact #top, body.compact #ov, body.compact #foot { position: relative; inset: auto; transform: none; }
+body.compact #top { justify-self: start; height: 22px; }
+body.compact #stage { display: block; width: 100%; min-height: 0; }
+body.compact #ov { width: min(360px, 100%); }
+body.compact #ov::before { inset: 0 -30px; }
+body.compact h1 { font-size: clamp(18px, calc(3.4 * var(--vh)), var(--fs-page)); text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+body.compact #sub { margin: 6px 0 0; }
+body.compact #pin { margin-top: clamp(12px, calc(2.4 * var(--vh)), 22px); }
+body.compact #msg { margin-top: var(--gap); text-align: center; }
+body.compact #pad { grid-template-columns: repeat(3, var(--key)); gap: var(--gap) calc(var(--gap) + 10px); margin-top: calc(var(--gap) + 2px); opacity: 1; transform: none; pointer-events: auto; }
+body.compact #pad button { width: var(--key); height: var(--key); font-size: calc(var(--key) * .36); }
+body.compact #pad button.k { font-size: var(--fs-read); }
+body.compact #seat-acts { margin-top: var(--gap); }
+body.compact #seat-acts button, body.touch #seat-acts button { min-height: 44px; }
+body.compact #foot { width: 100%; margin-top: clamp(8px, calc(1.8 * var(--vh)), 16px); font-size: var(--fs-meta); }
+@media (max-height: 700px) { body.compact #sub { display: none; } }
+@media (max-height: 500px) { body.compact #foot { display: none; } }
+/* sideways (body.side): the orb's stage on the left half, the words and keypad centred on the right */
+body.compact.side {
+  --key: clamp(44px, calc(12.5 * var(--vh)), 64px);
+  --gap: clamp(6px, calc(1.8 * var(--vh)), 12px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 12px;
+  padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+body.compact.side #top { grid-area: 1 / 1; }
+body.compact.side #stage { grid-area: 2 / 1; }
+body.compact.side #ov { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+body.compact.side h1 { font-size: 18px; }
+body.compact.side #sub, body.compact.side #foot { display: none; }
+
+/* keys reached with Tab show where the focus is */
+#pad button:focus-visible, #seat-acts button:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; }

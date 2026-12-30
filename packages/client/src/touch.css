@@ -1,0 +1,101 @@
+/* Touch and keyboard paths for what the mouse finds by hovering. Every control the app shows only as the pointer comes near (a row's close, copy on a reply, a tab's ×, a
+   panel's pop-out…) is listed here twice: shown at rest where there is no hover at all (a phone, a tablet: a touch
+   screen as the main pointer; a PC with a mouse and a touch screen still hovers), and shown while the keyboard's focus
+   is inside its row. Each line starts at :root, so it wins over the control's own "hidden until hover" wherever that
+   stylesheet lands in the page.
+   Generated from the hover rules by scripts/design/touch.py: a new hover-revealed control needs a line here (the script
+   says which are missing). */
+/* A finger's target (by hand, not generated): these controls are drawn at 14 to 26px, right for a mouse. Under a coarse
+   pointer each takes touches from a pad around it (about 32px in all; less sideways where they sit in a row), with no
+   change to how it is drawn or laid out. The first list is already positioned; the second is made relative for its pad */
+@media (pointer: coarse) {
+  :root :is(.wt-acts button, .row-acts button, .t-a-tools button, .nt-ja button, .db-ctl button, .bd-pg .acts .act, .pw-move button)::after { content: ''; position: absolute; inset: -7px -2px; }
+}
+
+@media (hover: none) {
+  :root .mm-sticker .mm-x { opacity: 1; transform: rotate(calc(-1 * var(--tilt, 0deg))) scale(1); }
+  :root .mm-wall .mm-clear { opacity: 1; }
+  :root .live-board .lb-jot .lb-jotx { opacity: 1; }
+  :root .lb-ttab .x { opacity: .8; }
+  :root .wt-row .wt-acts { display: inline-flex; }
+  :root .td-panel .td-refresh { opacity: 1; }
+  :root .cora-bridge.orb-mode .cb-corner { opacity: 1; }
+  :root .cora-bridge .cb-shrink { opacity: 1; }
+  :root .ns-st .ns-st-x { opacity: 1; }
+  :root .em-row .em-show { display: inline; }
+  :root .lib-r .lib-star { opacity: 1; }
+  :root .live-board .lb-card .lb-pop { opacity: 1; transform: none; }
+  :root .live-board .bd-bar > i { opacity: 1; }
+  :root .live-board .bd-menu .bd-mt.yours .del { opacity: 1; }
+  :root .live-board .bd-menu .bd-mx.yours .del { opacity: 1; }
+  :root .live-board .bd-pg .acts { max-width: 22px; margin-left: 0; opacity: 1; }
+  :root .ses-h .ses-clear { opacity: 1; }
+  :root .ses.dismissed .ses-word { visibility: visible; }
+  :root .ses .ses-fl { opacity: 1; }
+  :root .nt-jot .nt-ja { opacity: 1; }
+  :root .pj-row .pj-more { opacity: 1; }
+  :root .pp-note .pin { opacity: 1; }
+  :root .pp-post .who .reply { opacity: 1; }
+  :root .pp-post .mine { opacity: 1; }
+  :root .pw-row .pw-move { opacity: 1; }
+  :root .db-row .db-ctl.quiet { opacity: 1; }
+  :root .ch-f .ch-ide { opacity: 1; }
+  :root .scard:not(.compact) > .sc-size { opacity: 1; }
+  :root .fx-canvas > .viewer.fx-card > .sf-more { opacity: .9; }
+  :root .rail-tools .rt-grip::after { opacity: 1; }
+  :root .journal .t-answer .t-a-tools { opacity: 1; }
+  :root .vpn-p:not(:disabled) .vpn-act { opacity: 1; }
+  :root .wq-row .wq-x { opacity: 1; }
+  :root .term-tab .tt-x { opacity: 1; }
+  :root .web-tab .wt-x { opacity: 1; }
+  :root .tool .tl .row-acts { opacity: 1; }
+  :root .md .codeblock .cb-copy { opacity: 1; }
+  :root .say > .say-copy { opacity: 1; }
+  :root .td-hero .td-hov { visibility: visible; }
+  /* the pipeline's card: a tap on the pipeline opens it (the card's own link opens the pipeline) */
+  :root .pl-head.open .pl-card { display: block; }
+  /* by hand: where a hover swaps one thing for another, both get room at rest (touch.py, SWAPS): a Library row's
+     time moves over for its star */
+  :root .lib-r:not(.starred) .lib-at { visibility: visible; padding-right: 26px; }
+}
+
+:root .mm-sticker:focus-visible .mm-x, :root .mm-sticker:has(:focus-visible) .mm-x { opacity: 1; transform: rotate(calc(-1 * var(--tilt, 0deg))) scale(1); }
+:root .mm-wall:focus-visible .mm-clear, :root .mm-wall:has(:focus-visible) .mm-clear { opacity: 1; }
+:root .live-board .lb-jot:focus-visible .lb-jotx, :root .live-board .lb-jot:has(:focus-visible) .lb-jotx { opacity: 1; }
+:root .lb-ttab:focus-visible .x, :root .lb-ttab:has(:focus-visible) .x { opacity: .8; }
+:root .wt-row:focus-visible .wt-acts, :root .wt-row:has(:focus-visible) .wt-acts { display: inline-flex; }
+:root .td-panel:focus-visible .td-refresh, :root .td-panel:has(:focus-visible) .td-refresh { opacity: 1; }
+:root .cora-bridge.orb-mode:focus-visible .cb-corner, :root .cora-bridge.orb-mode:has(:focus-visible) .cb-corner { opacity: 1; }
+:root .cora-bridge:focus-visible .cb-shrink, :root .cora-bridge:has(:focus-visible) .cb-shrink { opacity: 1; }
+:root .ns-st:focus-visible .ns-st-x, :root .ns-st:has(:focus-visible) .ns-st-x { opacity: 1; }
+:root .em-row:focus-visible .em-show, :root .em-row:has(:focus-visible) .em-show { display: inline; }
+:root .lib-r:focus-visible .lib-star, :root .lib-r:has(:focus-visible) .lib-star { opacity: 1; }
+:root .live-board .lb-card:focus-visible .lb-pop, :root .live-board .lb-card:has(:focus-visible) .lb-pop { opacity: 1; transform: none; }
+:root .live-board .bd-bar:focus-visible > i, :root .live-board .bd-bar:has(:focus-visible) > i { opacity: 1; }
+:root .live-board .bd-menu .bd-mt.yours:focus-visible .del, :root .live-board .bd-menu .bd-mt.yours:has(:focus-visible) .del { opacity: 1; }
+:root .live-board .bd-menu .bd-mx.yours:focus-visible .del, :root .live-board .bd-menu .bd-mx.yours:has(:focus-visible) .del { opacity: 1; }
+:root .live-board .bd-pg:focus-visible .acts, :root .live-board .bd-pg:has(:focus-visible) .acts { max-width: 22px; margin-left: 0; opacity: 1; }
+:root .ses-h:focus-visible .ses-clear, :root .ses-h:has(:focus-visible) .ses-clear { opacity: 1; }
+:root .ses.dismissed:focus-visible .ses-word, :root .ses.dismissed:has(:focus-visible) .ses-word { visibility: visible; }
+:root .ses:focus-visible .ses-fl, :root .ses:has(:focus-visible) .ses-fl { opacity: 1; }
+:root .ses:focus-visible .ses-x, :root .ses:has(:focus-visible) .ses-x { opacity: 1; }
+:root .nt-jot:focus-visible .nt-ja, :root .nt-jot:has(:focus-visible) .nt-ja { opacity: 1; }
+:root .pj-row:focus-visible .pj-more, :root .pj-row:has(:focus-visible) .pj-more { opacity: 1; }
+:root .pp-note:focus-visible .pin, :root .pp-note:has(:focus-visible) .pin { opacity: 1; }
+:root .pp-post:focus-visible .who .reply, :root .pp-post:has(:focus-visible) .who .reply { opacity: 1; }
+:root .pp-post:focus-visible .mine, :root .pp-post:has(:focus-visible) .mine { opacity: 1; }
+:root .pw-row:focus-visible .pw-move, :root .pw-row:has(:focus-visible) .pw-move { opacity: 1; }
+:root .db-row:focus-visible .db-ctl.quiet, :root .db-row:has(:focus-visible) .db-ctl.quiet { opacity: 1; }
+:root .ch-f:focus-visible .ch-ide, :root .ch-f:has(:focus-visible) .ch-ide { opacity: 1; }
+:root .scard:not(.compact):focus-visible > .sc-size, :root .scard:not(.compact):has(:focus-visible) > .sc-size { opacity: 1; }
+:root .fx-canvas > .viewer.fx-card:focus-visible > .sf-more, :root .fx-canvas > .viewer.fx-card:has(:focus-visible) > .sf-more { opacity: .9; }
+:root .journal .t-answer:focus-visible .t-a-tools, :root .journal .t-answer:has(:focus-visible) .t-a-tools { opacity: 1; }
+:root .vpn-p:not(:disabled):focus-visible .vpn-act, :root .vpn-p:not(:disabled):has(:focus-visible) .vpn-act { opacity: 1; }
+:root .wq-row:focus-visible .wq-x, :root .wq-row:has(:focus-visible) .wq-x { opacity: 1; }
+:root .term-tab:focus-visible .tt-x, :root .term-tab:has(:focus-visible) .tt-x { opacity: 1; }
+:root .web-tab:focus-visible .wt-x, :root .web-tab:has(:focus-visible) .wt-x { opacity: 1; }
+:root .tool .tl:focus-visible .row-acts, :root .tool .tl:has(:focus-visible) .row-acts { opacity: 1; }
+:root .md .codeblock:focus-visible .cb-copy, :root .md .codeblock:has(:focus-visible) .cb-copy { opacity: 1; }
+:root .say:focus-visible > .say-copy, :root .say:has(:focus-visible) > .say-copy { opacity: 1; }
+:root .td-hero:focus-within .td-hov { visibility: visible; display: flex; }
+:root .td-row:focus-within .td-hov { visibility: visible; display: flex; }

@@ -1,0 +1,162 @@
+/* Cora on the iPad: everything here is under .tablet, which the
+   desktop app never has. */
+
+/* ---- the shell: the slim rail (landscape) or nothing (portrait: the drawer) ---- */
+.app.tablet .shell-body { grid-template-columns: 76px minmax(0, 1fr); }
+.app.tablet.portrait .shell-body { grid-template-columns: minmax(0, 1fr); }
+.app.tablet { font-size: var(--fs-read); -webkit-tap-highlight-color: transparent; }
+
+.tb-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; padding: 10px 0 12px; background: var(--nav); border-right: 1px solid var(--hair); }
+.tb-ib { position: relative; display: grid; place-items: center; flex: none; width: 46px; height: 46px; padding: 0; border: 0; border-radius: var(--r-3); background: none; color: var(--ink3); cursor: pointer; }
+.tb-ib:active { background: var(--raise2); }
+.tb-ib.on { background: var(--raise); color: var(--ink); }
+.tb-proj .pj-sq { display: grid; place-items: center; width: 34px; height: 30px; border-radius: var(--r-2); background: color-mix(in srgb, var(--pc) 30%, var(--nav)); color: color-mix(in srgb, var(--pc) 70%, white); font: 500 var(--fs-label) var(--ui); letter-spacing: .02em; }
+.tb-proj.on .pj-sq { background: color-mix(in srgb, var(--pc) 55%, var(--nav)); color: #fff; }
+.tb-sep { flex: none; width: 28px; height: 1px; margin: 2px 0; background: var(--hair); }
+.tb-scroll { flex: 1; min-height: 0; align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; }
+.tb-scroll::-webkit-scrollbar { display: none; }
+.tb-scroll > * { flex: none; }
+.tb-sessions { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 2px 0; }
+.tb-tile { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-3); background: color-mix(in srgb, var(--sc) 16%, var(--nav)); color: color-mix(in srgb, var(--sc) 82%, white); font: 600 var(--fs-title) var(--ui); cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.tb-tile.on { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sc) 80%, white); }
+.tb-tile.done { opacity: .5; }
+.tb-tl { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.tb-tl > i { position: absolute; right: -3px; bottom: -3px; display: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--nav); }
+.tb-tile.work .tb-tl > i { display: block; background: var(--work); }
+.tb-tile.need .tb-tl > i { display: block; background: var(--need); }
+/* the narrow rail: each project and session labelled under its tile, in small type */
+.tb-rnm { display: block; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink3); font: 500 var(--fs-meta)/1.2 var(--ui); text-align: center; }
+.tb-rail .tb-proj { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 70px; height: auto; padding: 5px 0; }
+.tb-rail .tb-proj.on .tb-rnm { color: var(--ink); }
+.tb-sessions .tb-tile { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 70px; height: auto; padding: 4px 0; background: none; box-shadow: none; }
+.tb-sessions .tb-tile .tb-tl { width: 40px; height: 40px; flex: none; border-radius: var(--r-3); background: color-mix(in srgb, var(--sc) 16%, var(--nav)); }
+.tb-sessions .tb-tile.on { background: none; box-shadow: none; }
+.tb-sessions .tb-tile.on .tb-tl { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--sc) 80%, white); }
+.tb-sessions .tb-tile.on .tb-rnm { color: var(--ink); }
+.tb-sessions .tb-tile.done .tb-rnm { opacity: .7; }
+.tb-pdot { position: absolute; left: -7px; top: 50%; width: 3px; height: 18px; margin-top: -9px; border-radius: 2px; background: var(--pc); }
+.tb-new { color: var(--ink2); background: var(--raise2); }
+
+/* ---- the full nav as a drawer ---- */
+.tb-drawer { position: fixed; inset: 0; z-index: 400; pointer-events: none; }
+.tb-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); opacity: 0; transition: opacity var(--dur-2); }
+.tb-sheet { position: absolute; left: 0; top: 0; bottom: 0; width: min(340px, 86vw); display: flex; background: var(--panel2); box-shadow: 16px 0 40px rgba(0, 0, 0, .55); transform: translateX(-105%); transition: transform var(--dur-2) cubic-bezier(.2, .7, .2, 1); }
+.tb-drawer.open { pointer-events: auto; }
+.tb-drawer.open .tb-dim { opacity: 1; }
+.tb-drawer.open .tb-sheet { transform: none; }
+
+.tb-sheet { flex-direction: column; }
+.tb-layout { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: var(--panel2); }
+.tb-layout .lab { color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.tb-layout .pp-seg button { height: 30px; padding: 0 10px; font-size: var(--fs-ui); }
+.tb-layout .pp-tg { height: 32px; font-size: var(--fs-ui); }
+
+/* ---- a session: its views as tabs, the one on show full width ---- */
+.app.tablet .focus.tablet-focus { display: flex; flex-direction: column; grid-template-columns: none; }
+.tb-tabs { flex: none; display: flex; align-items: center; gap: 4px; height: 52px; padding: 0 10px; border-bottom: 1px solid var(--hair2); background: var(--nav); overflow-x: auto; scrollbar-width: none; }
+.tb-tabs::-webkit-scrollbar { display: none; }
+.tb-tab { flex: none; }
+.tb-tab { height: 38px; padding: 0 18px; border: 0; border-radius: var(--r-3); background: none; color: var(--ink3); font: 600 var(--fs-read) var(--ui); cursor: pointer; touch-action: manipulation; }
+.tb-tab.on { background: var(--raise); color: var(--ink); }
+/* the session drew something on its Flux while you were on another tab */
+.tb-tab.fresh { color: var(--ink); box-shadow: inset 0 -2px 0 var(--cora); }
+.tb-menu { width: 40px; height: 40px; margin-right: 4px; }
+.tb-n { margin-left: 6px; padding: 0 6px; border-radius: var(--r-2); background: var(--raise2); color: var(--ink3); font: 500 var(--fs-meta)/18px var(--ui); }
+.tf-browser { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tf-board { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tf-board > .view { flex: 1; min-height: 0; }
+.tf-session { flex: 1; min-height: 0; display: flex; }
+.tf-session > .rightcol { flex: 1; width: 100%; }
+/* the right column's own card and tabs: the header and the tabs above say it (kept in their rows, just not shown) */
+.tf-session .rightcol > :first-child,
+.tf-session .rightcol .rtabs { height: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; overflow: hidden !important; visibility: hidden; }
+
+/* ---- touch-sized ---- */
+.app.tablet .focus-h { height: 52px; }
+.app.tablet .focus-h .dl-btn { height: 36px; padding: 0 12px; }
+.app.tablet .focus-h .fh-more { flex: none; width: 36px; padding: 0; justify-content: center; }
+.app.phone .focus-h .fh-more { width: 34px; }
+.app.tablet .dl-btn { min-height: 36px; }
+.app.tablet .ses { height: 54px; }
+.app.tablet .inbox-row { min-height: 44px; }
+.app.tablet .bd-ph { height: 36px; }
+.app.tablet .bd-ph .ib { width: 30px; height: 30px; }
+.app.tablet .sm-row { height: 42px; font-size: var(--fs-read); }
+.app.tablet .rail .ses-new { height: 44px; }
+.app.tablet .pj-row { height: 42px; }
+.app.tablet .composer textarea, .app.tablet .cmp textarea { font-size: var(--fs-title); }
+.app.tablet input, .app.tablet textarea, .app.tablet select { font-size: max(16px, 1em); }
+
+/* ---- a phone: the same, tighter ---- */
+.app.tablet.phone { font-size: var(--fs-read); }
+.app.phone .tb-tabs { height: 46px; gap: 2px; padding: 0 6px; }
+.app.phone .tb-tab { height: 34px; padding: 0 11px; font-size: var(--fs-ui); }
+.app.phone .tb-menu { width: 36px; height: 36px; margin-right: 0; }
+.app.phone .focus-h { height: 48px; gap: 6px; padding: 0 8px; }
+.app.phone .focus-h .fh-state, .app.phone .focus-h .fh-dv { display: none; }
+.app.phone .focus-h .dl-btn { height: 34px; padding: 0 9px; }
+.app.phone .live-go .bt-l { display: none; }
+.app.phone .live-pop { width: min(300px, calc(100vw - 16px)); }
+/* one row on a phone: the name gives way (it wrapped its last two buttons under itself, away from the first) */
+.app.phone .pjv-h { height: auto; min-height: 46px; padding: 6px 10px; gap: 6px; }
+.app.phone .pjv-h > .pjv-name { flex: 1 1 0; width: auto; min-width: 0; text-overflow: ellipsis; }
+.app.phone .pjv-h > .sp { display: none; }
+.app.phone .pjv-meta { display: none; }
+.app.phone .pjv-h .bt-l { display: none; }
+.app.phone .rb-tab { max-width: 150px; }
+
+.app.tablet .nav-edge { display: none; }
+
+/* the layout choice in Settings → Devices: no bar of its own there */
+.set-row .tb-layout { padding: 0; border: 0; background: none; }
+.set-row .tb-layout .lab { display: none; }
+/* the session's name opens the nav: its hover card (the folder, click to copy) isn't for touch */
+.app.tablet .fh-namecard { display: none !important; }
+.app.tablet .fh-name { cursor: pointer; }
+
+/* ---- landscape on a bigger screen: the rail wide enough for names ---- */
+@media (min-width: 960px) {
+  .app.tablet:not(.portrait) .shell-body { grid-template-columns: 216px minmax(0, 1fr); }
+  .app.tablet:not(.portrait) .tb-rail { align-items: stretch; padding: 10px 8px 12px; }
+  .app.tablet:not(.portrait) .tb-rail > .tb-ib:not(.tb-proj) { width: 46px; }
+  .app.tablet:not(.portrait) .tb-rail .tb-sep { width: auto; margin: 2px 6px; }
+  .app.tablet:not(.portrait) .tb-scroll { align-items: stretch; }
+  .app.tablet:not(.portrait) .tb-proj { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; width: auto; height: 40px; padding: 0 6px; }
+  .app.tablet:not(.portrait) .tb-proj .pj-sq { flex: none; width: 30px; height: 26px; border-radius: var(--r-2); font-size: var(--fs-meta); }
+  .app.tablet:not(.portrait) .tb-sessions { align-items: stretch; gap: 4px; }
+  .app.tablet:not(.portrait) .tb-tile { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; width: auto; height: 46px; padding: 0 8px 0 4px; background: none; box-shadow: none; color: var(--ink2); }
+  .app.tablet:not(.portrait) .tb-tile .tb-tl { flex: none; width: 36px; height: 36px; border-radius: var(--r-3); background: color-mix(in srgb, var(--sc) 16%, var(--nav)); color: color-mix(in srgb, var(--sc) 82%, white); }
+  .app.tablet:not(.portrait) .tb-tile.on { background: var(--raise); color: var(--ink); }
+  .app.tablet:not(.portrait) .tb-tile .tb-pdot { left: -6px; }
+  .app.tablet:not(.portrait) .tb-rnm { display: block; max-width: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 var(--fs-read) var(--ui); text-align: left; }
+  .app.tablet:not(.portrait) .tb-proj .tb-rnm { color: var(--ink2); font-weight: 600; }
+  .app.tablet:not(.portrait) .tb-new { align-self: center; }
+}
+
+/* a short screen (a phone sideways): the whole rail scrolls, projects and sessions as one column, so none is cut off */
+@media (max-height: 560px) {
+  .tb-rail { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .tb-rail::-webkit-scrollbar { display: none; }
+  .tb-rail .tb-scroll { flex: none; overflow: visible; }
+  /* ☰ stays at the top while the rail scrolls under it: the full nav is always one tap away */
+  .tb-rail { padding-top: 0; }
+  .tb-rail > .tb-ib:first-child { position: sticky; top: 0; z-index: 2; flex: none; width: 100%; height: 52px; border-radius: 0; background: var(--nav); box-shadow: 0 1px 0 var(--hair), 0 8px 12px -6px rgba(0, 0, 0, .6); }
+}
+
+/* portrait with nothing that carries the tabs (no session open, the overview, a project): the nav's button, alone */
+.tb-menu.tb-menu-alone { position: absolute; left: 8px; top: calc(2px + env(safe-area-inset-top, 0px)); z-index: 30; margin: 0; background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); border-radius: var(--r-3); }
+.app.tablet .main { position: relative; }
+/* (the header under it starts past it) */
+.app.tablet.portrait .overview .ov-head, .app.tablet.portrait .pjv-h { padding-left: 58px; }
+/* a screen whose system controls sit over its top right corner (a folded phone's outer screen): the rows at the top
+   keep clear of them. In the browser the system reports the inset; as a home-screen app it reports none, so there the
+   outer screen is known by its size (466 x 678 points, upright) and the corner's width is reserved. 0 on other devices.
+   A border, so each row's own padding stays */
+:root { --corner-r: env(safe-area-inset-right, 0px); }
+@media (display-mode: standalone) and (orientation: portrait) and (min-width: 450px) and (max-width: 490px) and (max-height: 720px) {
+  :root { --corner-r: max(env(safe-area-inset-right, 0px), 80px); }
+}
+.app.tablet .focus-h,
+.app.tablet .tb-tabs,
+.app.tablet .tablet-focus .jhead { border-right: var(--corner-r) solid transparent; }
+.app.tablet .tablet-focus .jfloat { margin-right: var(--corner-r); }

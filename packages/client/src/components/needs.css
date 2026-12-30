@@ -1,0 +1,97 @@
+/* ---------- Needs you: the cards and the toasts, in the design language ---------- */
+/* the card: the panel with a red edge (amber for a question), no glow */
+.needs-you .ny-card { padding: 12px 14px; border: 0; border-radius: var(--r-3); background: color-mix(in srgb, var(--raise) 97%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--need) 45%, transparent), 0 14px 40px rgba(0, 0, 0, .6); color: var(--ink2); font-family: var(--ui); }
+.needs-you .ny-card.ask { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--think) 40%, transparent), 0 14px 40px rgba(0, 0, 0, .6); }
+.needs-you .ny-h { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; color: var(--ink2); }
+.needs-you .ny-h > .tile { margin: 0; border: 0; border-radius: var(--r-2); background: color-mix(in srgb, var(--f) 14%, var(--nav)); vertical-align: 0; }
+.needs-you .ny-h > .tile svg { width: 15px; height: 15px; }
+.ny-t { display: flex; flex-direction: column; min-width: 0; }
+.ny-t b { overflow: hidden; color: var(--ink); font: 600 var(--fs-read)/18px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.ny-from { overflow: hidden; color: var(--ink3); font: 400 var(--fs-label)/16px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+/* the hand-back: a ring that empties, its seconds quiet (amber in the last 15) */
+.needs-you .countdown { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; }
+.needs-you .countdown i { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--ink3) 0 var(--left), var(--hair2) 0); -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.5px); mask: radial-gradient(circle, transparent 4px, #000 4.5px); }
+.needs-you .countdown.soon { color: var(--think); }
+.needs-you .countdown.soon i { background: conic-gradient(var(--think) 0 var(--left), var(--hair2) 0); }
+.needs-you .ny-x { width: 26px; height: 26px; margin: 0; border-radius: var(--r-1); color: var(--ink3); }
+.needs-you .ny-x:hover { background: var(--raise2); color: var(--ink); }
+/* the command on the dark well; an edit's diff */
+.needs-you .ny-input, .needs-you .ny-edit { margin: 10px 0; padding: 9px 11px; border: 0; border-radius: var(--r-2); background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); font: 400 var(--fs-ui)/1.55 var(--code); }
+.needs-you .ny-edit { outline: none; }
+.needs-you .ny-edit:focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 45%, transparent); }
+.needs-you .reveal { color: var(--ink4); font: 500 var(--fs-meta) var(--code); }
+.needs-you .reveal:hover { color: var(--ink2); }
+.needs-you .ny-diff { margin: 10px 0; border: 0; border-radius: var(--r-2); background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); }
+.needs-you .ny-diff-h { height: 30px; padding: 0 10px; border-bottom-color: var(--hair); color: var(--ink); font: 500 var(--fs-label) var(--code); }
+.needs-you .ny-reason { height: 32px; margin-bottom: 10px; padding: 0 11px; border: 0; border-radius: var(--r-2); outline: none; background: var(--nav); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--need) 40%, transparent); color: var(--ink); font: 400 var(--fs-ui) var(--ui); }
+/* Allow is the one bright button; Allow + edit quiet; Deny quiet red */
+.needs-you .ny-actions { gap: 6px; }
+.needs-you .btn { height: 30px; padding: 0 12px; font: 500 var(--fs-ui) var(--ui); white-space: nowrap; }
+.needs-you .btn.ghost.no { color: var(--need-hi); }
+.needs-you .btn.ghost.no:hover, .needs-you .btn.deny:hover { background: color-mix(in srgb, var(--need) 12%, var(--raise)); color: var(--need-hi); }
+.needs-you .jump { font: 500 var(--fs-meta) var(--ui); color: var(--ink4); }
+.needs-you .ny-err { color: var(--need-hi); font: 500 var(--fs-label) var(--ui); }
+/* a question: its options as choices */
+.needs-you .ny-q { margin: 12px 0; }
+.needs-you .ny-qt { margin-bottom: 8px; color: var(--ink); font: 500 var(--fs-ui)/1.5 var(--ui); }
+.needs-you .opt { height: 30px; padding: 0 12px; border: 0; border-radius: var(--r-2); background: var(--nav); color: var(--ink2); font: 500 var(--fs-ui) var(--ui); }
+.needs-you .opt:hover:not(:disabled) { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink4); }
+.needs-you .opt.on { background: var(--raise2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--think) 50%, transparent); color: var(--ink); }
+.needs-you .ny-multi { color: var(--ink4); font-weight: 400; }
+.needs-you .ny-other { display: block; width: 100%; height: 30px; margin-top: 8px; padding: 0 10px; border: 0; border-radius: var(--r-2); outline: none; background: var(--nav); color: var(--ink); font: 400 var(--fs-ui) var(--ui); }
+.needs-you .ny-other:focus { box-shadow: inset 0 0 0 1px var(--ink4); }
+/* an MCP server's form */
+.needs-you .ny-field { color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.needs-you .ny-field input:not([type='checkbox']), .needs-you .ny-field select { height: 30px; padding: 0 10px; border: 0; border-radius: var(--r-2); outline: none; background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink); font: 400 var(--fs-ui) var(--ui); }
+
+/* the toasts: the panel with a red edge, the session's tile, its name, what it wants */
+.toasts .toast { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; width: 320px; padding: 10px 8px 10px 12px; border: 0; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--need) 40%, transparent), 0 12px 32px rgba(0, 0, 0, .6); color: var(--ink2); font-family: var(--ui); }
+.toasts .toast:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--need) 65%, transparent), 0 12px 32px rgba(0, 0, 0, .6); }
+.toasts .toast .dl-tile { --tile-bg: var(--raise); }
+.toast-t { display: flex; flex-direction: column; min-width: 0; }
+.toast-t b { overflow: hidden; color: var(--ink); font: 600 var(--fs-ui)/17px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.toast-t span { overflow: hidden; color: var(--ink3); font: 400 var(--fs-meta)/15px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.toasts .toast .x { display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border-radius: var(--r-1); color: var(--ink3); font-size: 0; }
+.toasts .toast .x:hover { background: var(--raise2); color: var(--ink); }
+
+/* a session's open_tab for a site Cora doesn't know yet (audit S15): not a need, so no red */
+.toasts .toast.ask { cursor: default; box-shadow: inset 0 0 0 1px var(--hair2), 0 12px 32px rgba(0, 0, 0, .6); }
+.toasts .toast.oops { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--red) 45%, transparent), 0 12px 32px rgba(0, 0, 0, .6); }
+.toasts .toast.oops .dl-tile { color: var(--red); }
+.toasts .toast.oops .toast-t span { white-space: normal; }
+.toast-acts { display: flex; align-items: center; gap: 4px; }
+.toast-acts .btn { height: 26px; padding: 0 10px; font-size: var(--fs-label); }
+/* a prompt waiting in its terminal, read off its screen: what it says as its terminal shows it, its answers as keys */
+.needs-you .ny-screen { max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.needs-you .ny-picks { flex-wrap: wrap; }
+.needs-you .ny-picks .btn { height: auto; min-height: 30px; padding: 5px 12px 5px 8px; text-align: left; white-space: normal; }
+.needs-you .ny-picks kbd { flex: none; display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: var(--r-1); background: var(--nav); color: var(--ink3); font: 500 var(--fs-meta) var(--code); }
+.needs-you .ny-picks .btn.plain { padding-left: 12px; }
+
+/* Always allow: the rule Claude Code suggested for the prompt, and where it is kept */
+.ny-card .ny-always { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: 10px; padding: 10px 11px; border-radius: var(--r-2); background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); }
+.ny-card .ny-al-t { color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.ny-card .ny-al-rules { display: flex; flex-wrap: wrap; gap: 6px; }
+.ny-card .ny-al-rules code { padding: 3px 7px; border-radius: var(--r-1); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink); font: 500 var(--fs-label) var(--code); overflow-wrap: anywhere; }
+.ny-card .ny-al-where { display: grid; grid-template-columns: 1fr 1fr; align-self: stretch; }
+.ny-card .ny-al-where .seg-b { border-right: 0; text-align: center; }
+.ny-card .ny-al-hint { color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+
+/* "You have allowed this N times": a quiet line that opens the Always step */
+.ny-card .ny-often { display: block; width: 100%; margin-bottom: 10px; padding: 7px 11px; border: 0; border-radius: var(--r-2); background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink3); font: 400 var(--fs-label) var(--ui); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.ny-card .ny-often span { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--hair2); text-underline-offset: 3px; }
+.ny-card .ny-often code { margin-left: 4px; color: var(--ink2); font: 500 var(--fs-meta) var(--code); }
+.ny-card .ny-often:hover { background: var(--raise); color: var(--ink2); }
+/* an answer on its way: its buttons wait */
+.needs-you .ny-actions.busy .btn { pointer-events: none; opacity: .6; }
+/* a question's options that say what they mean: one to a line, its words under its name */
+.needs-you .ny-opts.said { flex-direction: column; align-items: stretch; }
+.needs-you .ny-opts.said .opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; height: auto; padding: 7px 12px; text-align: left; }
+.needs-you .opt b { font-weight: 500; }
+.needs-you .opt span { color: var(--ink3); font: 400 var(--fs-label)/1.4 var(--ui); white-space: normal; }
+.needs-you .ny-qh { margin-right: 8px; padding: 1px 6px; border-radius: var(--r-1); background: var(--raise2); color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.needs-you .ny-more.on { background: var(--raise2); color: var(--ink); }
+/* a phone: no window to jump to (the terminal is on the PC) */
+@media (max-width: 640px) {
+  .needs-you .jump { display: none; }
+}

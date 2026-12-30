@@ -1,0 +1,24 @@
+/* Settings > Appearance: Cora's colour and the scheme */
+.modal.settings .cora-swatches { flex-wrap: wrap; max-width: 300px; row-gap: 8px; justify-content: flex-end; }
+.modal.settings .swatch.own { position: relative; display: grid; place-items: center; color: var(--ink3); box-shadow: inset 0 0 0 1px var(--hair2); cursor: pointer; }
+.modal.settings .swatch.own.on { box-shadow: 0 0 0 2px var(--raise), 0 0 0 3.5px var(--sc); }
+.modal.settings .swatch.own input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.modal.settings .swatch.own:has(input:focus-visible) { outline: 2px solid var(--accent-ring); outline-offset: 2px; }
+
+.scheme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; padding: 4px 14px 14px; }
+.scheme { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.scheme-pick { display: flex; flex-direction: column; gap: 3px; padding: 6px; border: 0; border-radius: var(--r-3); background: none; box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink2); text-align: left; cursor: pointer; }
+.scheme-pick:hover { box-shadow: inset 0 0 0 1px var(--hair2); }
+.scheme.on .scheme-pick { background: var(--accent-bg); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.scheme-pick:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; }
+/* its picture: the page, a nav down the left, a card with a raised row and the accent */
+.scheme-pic { position: relative; display: block; height: 58px; margin-bottom: 4px; border-radius: var(--r-1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); overflow: hidden; }
+.scheme-pic > i { position: absolute; left: 0; top: 0; bottom: 0; width: 26%; box-shadow: 1px 0 0 rgba(255, 255, 255, .06); }
+.scheme-pic > span { position: absolute; left: 34%; right: 8%; top: 18%; bottom: 18%; border-radius: var(--r-1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.scheme-pic b { position: absolute; left: 10%; right: 34%; top: 22%; height: 26%; border-radius: 3px; }
+.scheme-pic u { position: absolute; left: 10%; bottom: 20%; width: 30%; height: 16%; border-radius: 3px; }
+.scheme-nm { color: var(--ink); font: 600 var(--fs-ui) var(--ui); }
+.scheme-note { color: var(--ink3); font: 400 var(--fs-meta)/1.35 var(--ui); }
+.scheme-pair { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; height: 22px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: var(--raise2); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink2); font: 500 var(--fs-meta) var(--ui); cursor: pointer; }
+.scheme-pair:hover { color: var(--ink); }
+.scheme-pair i { width: 9px; height: 9px; border-radius: 50%; }

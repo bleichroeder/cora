@@ -1,0 +1,22 @@
+/* Claude Code's permission rules, read only: quiet lists and counts, no accent */
+.pr-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; max-height: 220px; overflow: auto; }
+.pr-list li { min-width: 0; }
+.pr-list code { color: var(--ink2); font: 400 var(--fs-label)/18px var(--code); overflow-wrap: anywhere; }
+.pr-list .pr-more { color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+
+/* in the Always step: the count under the destination picker, opening to the rules already there */
+.pr-there { display: flex; flex-direction: column; gap: 6px; color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+.pr-there-b { display: inline-flex; align-items: center; gap: var(--sp-1); align-self: flex-start; border-radius: var(--r-1); color: var(--ink3); }
+.pr-there-b:hover, .pr-there-b[aria-expanded='true'] { color: var(--ink2); }
+.pr-chev { flex: none; transition: transform 0.12s; }
+.pr-chev.open { transform: rotate(90deg); }
+.pr-there .pr-list { max-height: 132px; padding: 6px 8px; border-radius: var(--r-1); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); }
+
+/* in Settings: the file, then its Allow / Ask / Deny lists */
+.pr-file { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.pr-path { color: var(--ink3); font: 400 var(--fs-label) var(--code); overflow-wrap: anywhere; user-select: text; }
+.pr-cmd { color: var(--ink2); font: 500 var(--fs-meta) var(--code); }
+.pr-grp { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pr-grp-h { display: flex; align-items: baseline; gap: var(--sp-2); color: var(--ink2); font: 500 var(--fs-label) var(--ui); }
+.pr-n { color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+.pr-grp .pr-list { padding: 8px 10px; border-radius: var(--r-2); background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); user-select: text; }

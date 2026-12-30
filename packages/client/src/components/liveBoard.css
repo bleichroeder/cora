@@ -1,0 +1,290 @@
+/* The scene area with 3D off (LiveBoard): agents, what they touch, explains, flat and quiet. */
+/* a well of its own, a shade deeper than the nav and the transcript beside it, with room around the panels */
+.live-board { position: absolute; inset: 0; display: flex; overflow: hidden; padding: 16px 18px 52px; background: color-mix(in srgb, var(--nav) 78%, #000); color: var(--ink2); font: 400 var(--fs-ui)/1.45 var(--ui); }
+@keyframes lb-pulse { 50% { opacity: .35; } }
+.live-board .lb-more, .live-board .lb-empty { padding: 9px 12px; color: var(--ink4); font: 400 var(--fs-label) var(--ui); }
+.live-board .lb-more.in { padding: 4px 0 0; font-size: var(--fs-meta); }
+
+@keyframes lb-spin { to { transform: rotate(360deg); } }
+.live-board .bd-pb { container-type: inline-size; }
+
+/* what they're touching */
+.live-board .lb-grp { padding: 8px 12px 10px; border-bottom: 1px solid var(--hair); }
+.live-board .lb-grp:last-child { border-bottom: 0; }
+.live-board .lb-gh { margin-bottom: 4px; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.live-board .lb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; height: 26px; margin: 0 -6px; padding: 0 6px; border-radius: var(--r-1); transition: background .6s; }
+.live-board .lb-row.hit { background: color-mix(in srgb, var(--cora) 10%, transparent); }
+.live-board .lb-row .who { display: flex; gap: 3px; width: 30px; }
+.live-board .lb-row .who i { width: 7px; height: 7px; border-radius: 50%; }
+.live-board .lb-row .p { overflow: hidden; color: var(--ink); font: var(--fs-label) var(--code); text-overflow: ellipsis; white-space: nowrap; }
+.live-board .lb-row .m { display: flex; align-items: center; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; }
+.live-board .lb-row .m.run { color: var(--run); }
+.live-board .lb-row .m.bad { color: var(--need); }
+.live-board .lb-diff { margin-left: 6px; padding: 0 5px; border: 0; border-radius: var(--r-1); background: none; box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink3); font: var(--fs-meta)/16px var(--code); cursor: pointer; }
+.live-board .lb-diff:hover { color: var(--ink); }
+
+/* explains: cards with a preview */
+/* the panel doesn't scroll: the filter is a header, and the cards fit under it (scrolling only when they can't) */
+.live-board .lb-exs { display: flex; flex-direction: column; height: 100%; }
+.live-board .lb-q { flex: none; display: flex; align-items: center; gap: 7px; padding: 7px 12px; border-bottom: 1px solid var(--hair); background: var(--raise); color: var(--ink4); }
+.live-board .lb-q input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: var(--fs-ui) var(--ui); }
+.live-board .lb-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); align-content: start; gap: 10px; padding: 10px; overflow-y: auto; }
+/* the card's outline is drawn over the preview (an inset outline under it is covered where the preview meets the edge) */
+.live-board .lb-card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--r-3); background: var(--raise2); overflow: hidden; }
+.live-board .lb-card::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--hair); pointer-events: none; transition: box-shadow var(--dur-1); }
+.live-board .lb-card:hover::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 55%, transparent); }
+.live-board .lb-card .lb-pv { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 0; border-bottom: 1px solid var(--hair); background: var(--nav); cursor: pointer; overflow: hidden; }
+.live-board .lb-card .lb-pv::after { content: ''; position: absolute; inset: auto 0 0; height: 35%; background: linear-gradient(transparent, color-mix(in srgb, var(--nav) 85%, transparent)); pointer-events: none; }
+.live-board .lb-thumb { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.live-board .lb-thumb .in { transform-origin: 0 0; overflow: hidden; background: var(--nav); }
+.live-board .lb-thumb .lb-doc { height: 100%; overflow: hidden; padding: 18px 24px; }
+/* a small button the panels share (Pop out, Show more) */
+.live-board .lb-pop { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 2px 8px; border: 0; border-radius: var(--r-1); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink3); font: 500 var(--fs-meta) var(--ui); cursor: pointer; }
+.live-board .lb-pop:hover { color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 50%, transparent); }
+/* on the preview: Live top left; its panel (a chip) or Pop out (a button, on hover) top right */
+.live-board .lb-card .lv, .live-board .lb-card .lb-chip, .live-board .lb-card .lb-pop { position: absolute; top: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--nav) 80%, transparent); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink2); font: 500 var(--fs-meta) var(--ui); backdrop-filter: blur(6px); }
+.live-board .lb-card .lv { left: 8px; color: var(--ink); font-family: var(--ui); }
+.live-board .lb-card .lv i { width: 6px; height: 6px; border-radius: 50%; background: var(--cora); animation: lb-pulse 1.4s infinite; }
+.live-board .lb-card .lb-chip { right: 8px; }
+.live-board .lb-card button.lb-chip { cursor: pointer; }
+.live-board .lb-card button.lb-chip:hover { color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 55%, transparent); }
+.live-board .lb-card .lb-pop { right: 8px; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: var(--r-2); cursor: pointer; opacity: 0; transform: translateY(-2px); transition: opacity var(--dur-1), transform var(--dur-1), color var(--dur-1), box-shadow var(--dur-1), background var(--dur-1); }
+.live-board .lb-card:hover .lb-pop, .live-board .lb-card .lb-pop:focus-visible { opacity: 1; transform: none; }
+.live-board .lb-card .lb-pop:hover { color: var(--ink); background: color-mix(in srgb, var(--cora) 22%, var(--nav)); }
+/* under it: the title (two lines at most), then what it is, who wrote it, when, and its versions */
+.live-board .lb-card .meta { display: flex; flex-direction: column; justify-content: center; gap: 4px; box-sizing: border-box; height: 52px; min-width: 0; padding: 0 11px; }
+.live-board .lb-card .t { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: 600 var(--fs-ui)/17px var(--ui); text-align: left; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; overflow: hidden; }
+.live-board .lb-card .t:hover { color: var(--cora); }
+.live-board .lb-card .sub { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink4); font: 400 var(--fs-meta)/14px var(--ui); white-space: nowrap; }
+.live-board .lb-card .sub .f { flex: none; }
+.live-board .lb-card .sub i { flex: none; width: 6px; height: 6px; border-radius: 50%; }
+.live-board .lb-card .sub .who { min-width: 0; overflow: hidden; color: var(--ink3); text-overflow: ellipsis; }
+.live-board .lb-card .sub .ago { flex: none; }
+.live-board .lb-card .sub .ago::before { content: '\00b7'; margin-right: 6px; }
+.live-board .lb-card .sub .v { flex: none; margin-left: auto; padding: 0 5px; border-radius: var(--r-1); background: var(--raise); color: var(--ink3); font-family: var(--ui); }
+
+/* the board: panels on a 12 by 12 grid (shares of the area), snapping as they're moved and resized */
+.live-board .bd-grid { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
+.live-board .bd-grid.tall, .live-board .bd-grid.narrow { overflow-y: auto; }
+.live-board .bd-grid.narrow { display: flex; flex-direction: column; gap: 8px; padding-bottom: 56px; }
+.live-board .bd-canvas { position: relative; }
+/* while moving or resizing: the grid's corners, faintly */
+.live-board.acting .bd-canvas { background-image: radial-gradient(circle, color-mix(in srgb, var(--ink4) 60%, transparent) 1px, transparent 1.6px); background-size: var(--cw) var(--rh); background-position: calc(var(--cw) / -2 - 4px) calc(var(--rh) / -2 - 4px); }
+.live-board.acting .lb-frame { pointer-events: none; }
+.live-board .bd-cell { position: absolute; left: 0; top: 0; display: flex; transition: transform var(--dur-2) cubic-bezier(.2, .7, .2, 1), width var(--dur-2) cubic-bezier(.2, .7, .2, 1), height var(--dur-2) cubic-bezier(.2, .7, .2, 1); }
+.live-board .bd-cell.stacked { position: relative; flex: none; transition: none; }
+.live-board .bd-cell.lifted { z-index: 4; transition: none; }
+.live-board .bd-cell.lifted .bd-pn { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 50%, transparent), 0 20px 44px rgba(0, 0, 0, .55); }
+/* moving: the panel stays in its place, dimmed; a chip with its name follows the pointer; an outline shows where it
+   lands and says what that does */
+.live-board.moving .bd-cell.lifted { opacity: .38; }
+.live-board.moving .bd-cell.lifted .bd-pn { box-shadow: inset 0 0 0 1px var(--hair2); }
+.live-board .bd-land { position: absolute; left: 0; top: 0; z-index: 5; display: grid; place-items: center; box-sizing: border-box; border-radius: var(--r-4); background: color-mix(in srgb, var(--cora) 12%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cora) 70%, transparent), 0 0 0 4px color-mix(in srgb, var(--cora) 12%, transparent); pointer-events: none; transition: transform var(--dur-1) cubic-bezier(.2, .7, .2, 1), width var(--dur-1) cubic-bezier(.2, .7, .2, 1), height var(--dur-1) cubic-bezier(.2, .7, .2, 1); }
+.live-board .bd-land.swap { background: color-mix(in srgb, var(--cora) 7%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cora) 55%, transparent); }
+.live-board .bd-land span { padding: 5px 11px; border-radius: var(--r-2); background: color-mix(in srgb, var(--nav) 88%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 40%, transparent); color: var(--ink); font: 500 var(--fs-label) var(--ui); white-space: nowrap; backdrop-filter: blur(6px); }
+.live-board .bd-chip { position: fixed; left: 0; top: 0; z-index: 90; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: var(--r-2); background: var(--raise2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 50%, transparent), 0 12px 30px rgba(0, 0, 0, .55); color: var(--ink2); font: 500 var(--fs-label) var(--ui); pointer-events: none; white-space: nowrap; }
+.live-board .bd-chip b { color: var(--ink); font-weight: 600; }
+.live-board .bd-chip em { color: var(--cora-hi); font-style: normal; }
+.live-board.sizing .bd-cell { transition-duration: var(--dur-1); }
+/* while a panel moves or resizes, nothing under the pointer takes it (pages, terminals, explains) */
+.bd-shield { position: fixed; inset: 0; z-index: 85; cursor: grabbing; }
+/* (a line between panels names its axis x or y; where two lines meet, both move) */
+.bd-shield.x { cursor: col-resize; }
+.bd-shield.y { cursor: row-resize; }
+.bd-shield.cross { cursor: move; }
+.bd-shield.w { cursor: ew-resize; }
+.bd-shield.h { cursor: ns-resize; }
+.bd-shield.wh { cursor: nwse-resize; }
+/* a panel filling the board: its place says so */
+.live-board .bd-pn.bd-away { align-items: center; justify-content: center; gap: 4px; background: color-mix(in srgb, var(--raise) 50%, transparent); border: 1px dashed var(--hair2); box-shadow: none; color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.live-board .bd-pn.bd-away em { color: var(--ink4); font-style: normal; font-size: var(--fs-meta); }
+
+/* a panel */
+.live-board .bd-pn { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; border-radius: var(--r-4); background: var(--nav); overflow: hidden; }
+.live-board .bd-ph { flex: none; display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 6px 0 10px; border-bottom: 1px solid var(--hair); color: var(--ink4); font: 500 var(--fs-label) var(--ui); user-select: none; }
+.live-board .bd-ph.grab { padding-left: 8px; cursor: grab; touch-action: none; }
+/* one column (a phone): a swipe that starts on a header scrolls the board; the grip alone moves the panel */
+.live-board .bd-grid.narrow .bd-ph.grab { touch-action: pan-y; }
+.live-board .bd-grid.narrow .bd-ph.grab .g { box-sizing: content-box; margin: -10px -4px -10px -8px; padding: 10px 6px 10px 8px; touch-action: none; }
+.live-board.acting .bd-ph.grab { cursor: grabbing; }
+.live-board .bd-ph .g { flex: none; opacity: .5; }
+.live-board .bd-ph .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-board .bd-ph .n { flex: none; color: var(--ink3); letter-spacing: 0; }
+.live-board .bd-ph .sp { flex: 1; }
+.live-board .bd-ph .live { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--cora); animation: lb-pulse 1.4s infinite; }
+.live-board .bd-ph .ib { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink4); cursor: pointer; }
+.live-board .bd-ph .ib:hover { background: var(--raise2); color: var(--ink); }
+.live-board .bd-pb { flex: 1; min-height: 0; overflow: auto; }
+.live-board .bd-max { position: absolute; inset: 8px; z-index: 6; display: flex; }
+.live-board .bd-max .bd-pn { box-shadow: inset 0 0 0 1px var(--hair2), 0 18px 40px rgba(0, 0, 0, .5); }
+.live-board .lb-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--nav); }
+.live-board .lb-doc { padding: 12px 16px; color: var(--ink); }
+.live-board .lb-tasks { margin: 0; padding: 0 0 6px; list-style: none; }
+.live-board .lb-tasks::before { content: ''; display: block; height: 2px; margin-bottom: 6px; background: linear-gradient(90deg, var(--work) var(--done), var(--hair) var(--done)); }
+.live-board .lb-tasks li { display: flex; align-items: center; gap: 8px; padding: 5px 12px; color: var(--ink2); font-size: var(--fs-ui); }
+.live-board .lb-tasks li.completed { color: var(--ink4); text-decoration: line-through; }
+.live-board .lb-tasks li .i { flex: none; color: var(--ink4); }
+.live-board .lb-tasks li.completed .i { color: var(--work); }
+.live-board .lb-tasks li.in_progress .i { color: var(--run); animation: lb-spin 1.2s linear infinite; }
+
+/* add a panel and the pages: in the strip under the panels, bottom right; the menu opens above */
+.live-board .bd-empty { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink4); font: 400 var(--fs-ui) var(--ui); text-align: center; }
+.live-board .bd-empty b { color: var(--ink2); font-weight: 600; font-size: var(--fs-read); }
+.live-board .bd-empty button { margin-top: 8px; padding: 4px 12px; border: 0; border-radius: var(--r-2); background: var(--raise2); color: var(--ink3); font: 500 var(--fs-label) var(--ui); cursor: pointer; }
+.live-board .bd-empty button:hover { color: var(--ink); }
+.live-board .bd-menu { position: absolute; right: 0; bottom: calc(100% + 8px); width: 300px; max-height: min(60vh, calc(var(--bdh, 100vh) - 4px)); padding: 6px; overflow: auto; border-radius: var(--r-3); background: var(--raise2); box-shadow: inset 0 0 0 1px var(--hair2), 0 16px 40px rgba(0, 0, 0, .6); }
+.live-board .bd-menu .mh { padding: 6px 8px 4px; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.live-board .bd-menu .sep { height: 1px; margin: 5px 4px; background: var(--hair); }
+.live-board .bd-menu button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px; border: 0; border-radius: var(--r-2); background: none; color: var(--ink); font: 500 var(--fs-ui) var(--ui); text-align: left; cursor: pointer; }
+.live-board .bd-menu button:hover:not(:disabled) { background: color-mix(in srgb, var(--cora) 10%, transparent); }
+.live-board .bd-menu button:disabled { opacity: .45; cursor: default; }
+.live-board .bd-menu button .d { margin-left: auto; overflow: hidden; color: var(--ink4); font: 400 var(--fs-meta) var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+
+/* the board's bar, bottom right: pages, a new page, a panel to add; one height, one look */
+.live-board .bd-add { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; align-items: center; gap: 2px; height: 40px; padding: 0 16px; border-top: 1px solid var(--hair); background: var(--nav); }
+.live-board .bd-tb { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 26px; height: 26px; padding: 0 8px; border: 0; border-radius: var(--r-1); background: none; color: var(--ink3); font: 500 var(--fs-label) var(--ui); white-space: nowrap; cursor: pointer; transition: background var(--dur-1), color var(--dur-1), transform var(--dur-1); }
+.live-board .bd-tb:hover { background: var(--raise); color: var(--ink); }
+/* (the page you are on is selected among its siblings: the quiet fill, like a segment) */
+.live-board .bd-tb.on { background: var(--raise2); color: var(--ink); }
+.live-board .bd-tb.drop { transform: scale(1.12); background: color-mix(in srgb, var(--cora) 30%, var(--raise)); color: var(--ink); }
+.live-board .bd-sep { flex: none; width: 1px; height: 16px; margin: 0 3px; background: var(--hair2); }
+
+/* + Panel, readable: a search, then each group as a grid of tiles (its icon in the group's tint, its name, two lines on
+   what it shows; on the board already: dimmed and said so), explains to pop out, and the layout's actions */
+.live-board .bd-menu.wide { display: flex; flex-direction: column; width: min(620px, calc(100vw - 48px)); max-height: min(72vh, 680px, calc(var(--bdh, 100vh) - 4px)); padding: 0; overflow: hidden; }
+.live-board .bd-mq { flex: none; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--hair); color: var(--ink4); }
+.live-board .bd-mq input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 400 var(--fs-ui) var(--ui); }
+.live-board .bd-mbody { flex: 1; min-height: 0; padding: 4px 8px 6px; overflow-y: auto; }
+.live-board .bd-menu.wide .mh { padding: 10px 6px 6px; }
+.live-board .bd-mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px; }
+.live-board .bd-menu .bd-mt { align-items: flex-start; gap: 11px; padding: 9px 10px; border-radius: var(--r-3); }
+.live-board .bd-mt .ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-2); background: color-mix(in srgb, var(--gt) 14%, var(--raise)); color: color-mix(in srgb, var(--gt) 80%, var(--ink)); }
+.live-board .bd-mt .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.live-board .bd-mt .tx b { display: flex; align-items: center; gap: 7px; color: var(--ink); font: 600 var(--fs-ui)/17px var(--ui); }
+.live-board .bd-mt .tx b em { padding: 0 6px; border-radius: var(--r-1); background: var(--raise); color: var(--ink4); font: 500 var(--fs-meta)/16px var(--ui); font-style: normal; }
+.live-board .bd-mt .tx > span { display: -webkit-box; overflow: hidden; color: var(--ink3); font: 400 var(--fs-label)/1.4 var(--ui); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.live-board .bd-menu .bd-mt:hover:not(:disabled) { background: color-mix(in srgb, var(--gt) 9%, transparent); }
+.live-board .bd-menu .bd-mt:disabled { opacity: .5; }
+.live-board .bd-menu .bd-mx { gap: 9px; color: var(--ink2); }
+.live-board .bd-menu .bd-mx > svg { flex: none; color: var(--ink4); }
+.live-board .bd-menu .bd-mx .t { min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.live-board .bd-menu.wide > .sep { margin: 0; }
+.live-board .bd-menu.wide > .bd-mx { margin: 0 8px; width: calc(100% - 16px); }
+.live-board .bd-menu.wide > .bd-mx:last-child { margin-bottom: 8px; }
+.live-board .bd-menu.wide > .sep + .bd-mx { margin-top: 6px; }
+
+/* the lines between panels, in the gaps: a grip in the middle always shows; the whole line lights on hover and while
+   dragged (red for a moment when it can't go further); where two meet, a dot that moves both */
+.live-board .bd-bar { position: absolute; z-index: 3; display: grid; place-items: center; }
+.live-board .bd-bar.x { cursor: col-resize; }
+.live-board .bd-bar.y { cursor: row-resize; }
+.live-board .bd-bar::before { content: ''; position: absolute; border-radius: 2px; background: transparent; transition: background var(--dur-1); }
+.live-board .bd-bar.x::before { top: 4px; bottom: 4px; left: calc(50% - 1px); width: 2px; }
+.live-board .bd-bar.y::before { left: 4px; right: 4px; top: calc(50% - 1px); height: 2px; }
+.live-board .bd-bar > i { position: relative; border-radius: 3px; background: var(--ink4); opacity: .45; transition: opacity var(--dur-1), background var(--dur-1); }
+.live-board .bd-bar.x > i { width: 3px; height: min(28px, 40%); }
+.live-board .bd-bar.y > i { width: min(28px, 40%); height: 3px; }
+.live-board .bd-bar:hover::before, .live-board .bd-bar.on::before { background: color-mix(in srgb, var(--cora) 65%, transparent); }
+.live-board .bd-bar:hover > i, .live-board .bd-bar.on > i { opacity: 1; background: var(--cora); }
+.live-board .bd-bar.stuck::before { background: color-mix(in srgb, var(--need) 75%, transparent); }
+.live-board .bd-bar.stuck > i { background: var(--need); }
+.live-board .bd-meet { position: absolute; z-index: 4; width: 18px; height: 18px; border-radius: 50%; cursor: move; }
+.live-board .bd-meet::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--ink4); opacity: 0; transition: opacity var(--dur-1), background var(--dur-1), transform var(--dur-1); }
+.live-board .bd-grid:hover .bd-meet::after { opacity: .5; }
+.live-board .bd-meet:hover::after, .live-board .bd-meet.on::after { opacity: 1; background: var(--cora); transform: scale(1.3); }
+.live-board .bd-meet.stuck::after { background: var(--need); }
+.live-board.sizing .bd-bar:not(.on), .live-board.sizing .bd-meet:not(.on) { opacity: 0; }
+/* dropped on the board's own edge: a strip the full width or height, drawn a little stronger */
+.live-board .bd-land.edge { background: color-mix(in srgb, var(--cora) 16%, transparent); box-shadow: inset 0 0 0 2px var(--cora), 0 0 0 4px color-mix(in srgb, var(--cora) 16%, transparent); }
+/* a narrow board (one column): a panel dragged by its header swaps places with the one it's over */
+.live-board .bd-cell.stacked.lifted { opacity: .4; }
+.live-board .bd-cell.stacked.target .bd-pn { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cora) 70%, transparent); }
+/* a narrow panel: its name comes first (the grip, the count and the buttons it can spare go) */
+.live-board .bd-pn { container-type: inline-size; }
+@container (max-width: 230px) {
+  .live-board .bd-ph .g, .live-board .bd-ph .n { display: none; }
+  .live-board .bd-ph { gap: 4px; padding-left: 9px; }
+}
+/* something the board did (a panel sent to a page, a page a session added): in its bar, with the way there or back */
+.live-board .bd-note { display: inline-flex; align-items: center; gap: 7px; min-width: 0; height: 26px; padding: 0 4px 0 9px; border-radius: var(--r-1); background: color-mix(in srgb, var(--cora) 12%, transparent); color: var(--cora-hi); font: 500 var(--fs-label) var(--ui); white-space: nowrap; animation: bd-note .25s ease-out; }
+.live-board .bd-note > span { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.live-board .bd-note > svg, .live-board .bd-note button { flex: none; }
+.live-board .bd-note button { height: 20px; padding: 0 8px; border: 0; border-radius: var(--r-1); background: color-mix(in srgb, var(--cora) 22%, var(--raise)); color: var(--ink); font: 500 var(--fs-meta) var(--ui); cursor: pointer; }
+.live-board .bd-note button:hover { background: color-mix(in srgb, var(--cora) 34%, var(--raise)); }
+@keyframes bd-note { from { opacity: 0; transform: translateX(6px); } }
+/* + Panel: your layouts (forget one with its x), and naming this page's */
+.live-board .bd-menu .bd-mt.yours { position: relative; display: flex; cursor: pointer; }
+.live-board .bd-menu .bd-mt.yours .del { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: var(--r-1); color: var(--ink4); opacity: 0; }
+.live-board .bd-menu .bd-mt.yours:hover .del { opacity: 1; }
+.live-board .bd-menu .bd-mt.yours .del:hover { background: var(--raise); color: var(--ink); }
+.live-board .bd-menu .bd-name { cursor: text; }
+.live-board .bd-menu .bd-name input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 500 var(--fs-ui) var(--ui); }
+.live-board .bd-menu .bd-name .lb-pop { flex: none; width: auto; padding: 2px 10px; }
+.live-board .bd-menu .bd-mt.yours { color: var(--ink); }
+/* the bar: the pages as named tabs, + for a new page, then + Panel and the Board's own menu */
+/* narrow, the tabs scroll sideways in their strip (no scrollbar: the wheel, and the page you're on kept in view), a
+   clipped edge fading; ＋ and the rest of the bar never give way. A tab's menu opens outside the strip (which clips) */
+.live-board .bd-tabs { position: relative; flex: 0 1 auto; display: flex; align-items: center; gap: 2px; min-width: 0; }
+.live-board .bd-strip { position: relative; flex: 0 1 auto; display: flex; align-items: center; gap: 2px; min-width: 0; margin: -3px 0; padding: 3px 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.live-board .bd-strip.fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px); mask-image: linear-gradient(90deg, transparent, #000 18px); }
+.live-board .bd-strip.fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+.live-board .bd-strip.fade-l.fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); }
+.live-board .bd-strip > .bd-tabw { flex: 0 1 auto; min-width: 84px; max-width: 176px; }
+.live-board .bd-strip > .bd-tabw .bd-pg { width: 100%; min-width: 0; justify-content: flex-start; }
+.live-board .bd-tabw { position: relative; flex: none; display: inline-flex; }
+.live-board .bd-sp { flex: 1; }
+.live-board .bd-tb.bd-pg { gap: 6px; padding: 0 4px 0 9px; }
+.live-board .bd-tb.bd-pg.new { padding: 0 8px; }
+.live-board .bd-pg .num { color: var(--ink4); font: 500 var(--fs-meta) var(--ui); font-variant-numeric: tabular-nums; }
+.live-board .bd-pg.on .num { color: var(--ink2); }
+.live-board .bd-pg .pn { flex: 1; min-width: 0; overflow: hidden; text-align: left; text-overflow: ellipsis; }
+.live-board .bd-pg.lifting { opacity: .45; }
+.live-board .bd-pg.renaming { padding-right: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 55%, transparent); }
+.live-board .bd-pg.renaming input { flex: 1; width: 0; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font: 500 var(--fs-label) var(--ui); }
+/* the bar's menus open above it: a page's from its tab, the Board's from the right */
+.live-board .bd-menu.bd-pop { left: 0; right: auto; width: 250px; }
+.live-board .bd-menu.bd-pop.right { left: auto; right: 0; width: 300px; }
+.live-board .bd-menu.bd-newmenu { width: 520px; padding: 6px; }
+.live-board .bd-newmenu .bd-mgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); --gt: var(--cora); }
+.live-board .bd-menu .bd-mx.bad { color: var(--need-hi); }
+.live-board .bd-menu .bd-mx.yours { position: relative; display: flex; align-items: center; gap: 9px; padding: 7px 34px 7px 8px; border-radius: var(--r-2); color: var(--ink); cursor: pointer; }
+.live-board .bd-menu .bd-mx.yours:hover { background: color-mix(in srgb, var(--cora) 10%, transparent); }
+.live-board .bd-menu .bd-mx.yours .del { position: absolute; right: 6px; top: 50%; width: 22px; height: 22px; padding: 0; justify-content: center; transform: translateY(-50%); border-radius: var(--r-1); color: var(--ink4); opacity: 0; }
+.live-board .bd-menu .bd-mx.yours:hover .del { opacity: 1; }
+.live-board .bd-menu .bd-mx.yours .del:hover { background: var(--raise); color: var(--ink); }
+/* a page tab's menu: tucked away; on hover (or while it's open) it shows beside the name, which gives way */
+.live-board .bd-pg .acts { display: inline-flex; align-items: center; gap: 1px; max-width: 0; margin-left: -6px; overflow: hidden; opacity: 0; transition: max-width var(--dur-1) ease, opacity var(--dur-1), margin var(--dur-1); }
+.live-board .bd-pg:hover .acts, .live-board .bd-pg .acts.open, .live-board .bd-pg:focus-visible .acts { max-width: 22px; margin-left: 0; opacity: 1; }
+.live-board .bd-pg .act { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: var(--r-1); color: var(--ink3); }
+.live-board .bd-pg .act:hover { background: var(--raise2); color: var(--ink); }
+/* moving a panel: the Board's own edges as faint strips (drop on one: the full width or height along it); lit when over */
+.live-board .bd-edge { position: absolute; z-index: 4; box-sizing: border-box; border-radius: var(--r-1); background: color-mix(in srgb, var(--cora) 6%, transparent); border: 1px dashed color-mix(in srgb, var(--cora) 30%, transparent); pointer-events: none; transition: background var(--dur-1), border-color var(--dur-1), box-shadow var(--dur-1); animation: bd-edge-in .18s ease-out; }
+.live-board .bd-edge.top { left: 0; right: 0; top: 0; height: calc(var(--edge) - 6px); }
+.live-board .bd-edge.bottom { left: 0; right: 0; bottom: 0; height: calc(var(--edge) - 6px); }
+.live-board .bd-edge.left { top: 0; bottom: 0; left: 0; width: calc(var(--edge) - 6px); }
+.live-board .bd-edge.right { top: 0; bottom: 0; right: 0; width: calc(var(--edge) - 6px); }
+.live-board .bd-edge.on { background: color-mix(in srgb, var(--cora) 24%, transparent); border: 1px solid var(--cora); box-shadow: 0 0 14px color-mix(in srgb, var(--cora) 40%, transparent); }
+@keyframes bd-edge-in { from { opacity: 0; } }
+
+/* a debrief waiting for an IDE panel: the offer to add one, over the Board's top */
+.bd-debrief { position: absolute; top: 10px; left: 50%; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-radius: var(--r-3); transform: translateX(-50%); background: color-mix(in srgb, var(--panel, var(--raise)) 92%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cora) 45%, var(--hair2)), 0 12px 32px rgba(0, 0, 0, .45); color: var(--ink2); font: 500 var(--fs-label) var(--ui); white-space: nowrap; backdrop-filter: blur(10px); }
+.bd-debrief svg { color: var(--cora); }
+.bd-debrief button { height: 26px; padding: 0 10px; border: 0; border-radius: var(--r-2); background: color-mix(in srgb, var(--cora) 22%, transparent); color: var(--ink); font: 500 var(--fs-label) var(--ui); }
+.bd-debrief button:hover { background: color-mix(in srgb, var(--cora) 34%, transparent); }
+.bd-debrief button.ghost { background: none; color: var(--ink3); }
+.bd-debrief button.ghost:hover { color: var(--ink); background: var(--raise); }
+/* a session's Spotlight: its first view, before the board's pages */
+/* (the page behind it keeps its place and its panels, out of sight and out of reach) */
+.live-board .bd-grid.behind { visibility: hidden; pointer-events: none; }
+.live-board .bd-spotview { position: absolute; inset: 16px 18px 52px; z-index: 2; display: flex; flex-direction: column; overflow: hidden; container-type: inline-size; border-radius: var(--r-3); background: var(--raise); }
+.live-board .bd-tb.bd-spot-tab { gap: 7px; padding: 0 12px 0 10px; }
+.live-board .bd-tb.bd-spot-tab.on svg { color: var(--cora); }
+/* on a board page: a dot on the Spotlight's tab when something there is worth going back for (waiting on you: the need colour) */
+.live-board .bd-spot-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--cora); }
+.live-board .bd-spot-dot.urgent { background: var(--need); box-shadow: 0 0 0 3px color-mix(in srgb, var(--need) 22%, transparent); }
+.live-board .bd-spotview-b { flex: 1; min-height: 0; }
+.live-board .bd-spotview.overview { background: none; box-shadow: none; border-radius: 0; }
+.live-board .bd-spotview.overview > .pov { flex: 1; min-height: 0; }
+
+/* on a phone the board is one column: a panel is a heading and its content on the page, not a card around cards */
+.app.phone .live-board .bd-pn { background: none; box-shadow: none; border-radius: 0; }

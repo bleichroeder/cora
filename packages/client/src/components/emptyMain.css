@@ -1,0 +1,42 @@
+/* The main view with nothing open: quiet type, two actions, the last few sessions as plain rows (no orb, no glow) */
+.main > .empty-state.em { gap: 0; padding: 0 40px; background: var(--nav); }
+.main > .empty-state.em h3 { margin: 0; color: var(--ink); font: 500 var(--fs-title) var(--ui); letter-spacing: -.01em; }
+.main > .empty-state.em p { max-width: 400px; margin: 6px 0 0; color: var(--ink3); font: 400 var(--fs-ui)/1.5 var(--ui); }
+.main > .empty-state.em .es-actions { gap: 8px; margin-top: 22px; }
+.main > .empty-state.em .btn.em-go { height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-2); background: color-mix(in srgb, var(--cora) 20%, var(--raise)); color: var(--ink); font: 500 var(--fs-ui) var(--ui); }
+.main > .empty-state.em .btn.em-go:hover { background: color-mix(in srgb, var(--cora) 28%, var(--raise)); }
+.main > .empty-state.em .btn.ghost { height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-2); background: none; color: var(--ink2); font: 500 var(--fs-ui) var(--ui); }
+.main > .empty-state.em .btn.ghost:hover { background: var(--raise); color: var(--ink); }
+
+/* the last few sessions: one click shows it here */
+.em-recent { display: flex; flex-direction: column; width: min(380px, 100%); margin-top: 38px; }
+.em-h { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.em-h i { flex: 1; height: 1px; background: var(--hair); }
+.em-row { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 8px; border: 0; border-radius: var(--r-2); background: none; color: inherit; text-align: left; cursor: pointer; }
+.em-row:hover { background: color-mix(in srgb, var(--ink3) 5%, transparent); }
+.em-tile { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-1); background: color-mix(in srgb, var(--sc) 16%, var(--nav)); color: color-mix(in srgb, var(--sc) 80%, #fff); font: 500 var(--fs-meta) var(--ui); }
+.em-t { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.em-t b { overflow: hidden; color: var(--ink); font: 500 var(--fs-ui)/16px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.em-t span { overflow: hidden; color: var(--ink4); font: 400 var(--fs-meta) var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.em-ago { color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+.em-show { display: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.em-row:hover .em-ago { display: none; }
+.em-row:hover .em-show { display: inline; }
+
+.em-hint { display: inline-flex; align-items: center; gap: 4px; margin-top: 30px; padding: 2px 4px; border: 0; background: none; color: var(--ink4); font: 400 var(--fs-meta) var(--ui); cursor: pointer; }
+.em-hint:hover { color: var(--ink2); }
+.em-hint kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 0; border-radius: var(--r-1); background: var(--raise); box-shadow: 0 1px 0 rgba(0, 0, 0, .4); color: var(--ink2); font: 500 var(--fs-meta) var(--code); }
+.em-hint kbd + kbd { margin-right: 3px; }
+
+/* the boot screen: the desktop splash's look carried on (its word, below the orb), in your colour */
+.boot-screen { --orb-glow: .4; position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--bg); -webkit-app-region: drag; }
+/* nothing but the window's dark at first: a quick start goes from the splash straight into the app; only if it's still
+   waiting after a moment does Cora's orb (and its light) come in */
+.boot-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(520px 360px at 50% 42%, color-mix(in srgb, var(--orb-tint, var(--cora)) calc(var(--orb-glow) * 30%), transparent), transparent 70%), var(--nav); animation: bs-in .5s ease-out 1.2s both; }
+.boot-screen > * { position: relative; animation: bs-in .5s ease-out 1.2s both; }
+.boot-screen .bs-orb { display: grid; place-items: center; width: 150px; height: 150px; margin-bottom: 8px; }
+.boot-screen .bs-word { color: var(--ink2); font: 600 var(--fs-read) var(--ui); letter-spacing: -.01em; }
+.boot-screen .bs-sub { color: var(--ink4); font: 400 var(--fs-label) var(--ui); animation: bs-in .5s ease-out 1.2s both, bs-wait 1.8s ease-in-out 1.7s infinite; }
+@keyframes bs-in { from { opacity: 0; } }
+@keyframes bs-wait { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .boot-screen .bs-sub { animation: none; } }

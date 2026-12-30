@@ -1,0 +1,67 @@
+/* ---------- the overview, in the design language ---------- */
+/* the strip: the switch, today's numbers, the week, and on the right what needs you and the most today */
+.overview .ov-head { flex: none; gap: 18px; height: var(--hdr, 44px); margin: 0; padding: 0 16px; border-bottom: 1px solid var(--hair); background: var(--nav); white-space: nowrap; overflow: hidden; }
+.ov-stats { display: flex; align-items: center; gap: 16px; min-width: 0; padding-left: 18px; border-left: 1px solid var(--hair2); }
+.ov-sl { flex: none; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.ov-stat { display: inline-flex; align-items: baseline; gap: 5px; color: var(--ink3); font: 400 var(--fs-label) var(--ui); }
+.ov-stat b { color: var(--ink); font: 600 var(--fs-ui) var(--ui); font-variant-numeric: tabular-nums; }
+.ov-stat .q, .ov-top .q { color: var(--ink4); }
+.ov-week { display: inline-flex; align-items: flex-end; gap: 3px; height: 20px; }
+.ov-week i { width: 5px; border-radius: 1.5px; background: var(--raise2); box-shadow: inset 0 0 0 1px var(--hair2); }
+.ov-week i.today { background: var(--ink2); box-shadow: none; }
+.ov-most { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ov-most .ov-sl { margin-left: 6px; }
+.ov-top { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 9px 0 4px; border: 0; border-radius: var(--r-2); background: var(--raise); color: var(--ink2); font: 500 var(--fs-label) var(--ui); cursor: pointer; }
+.ov-top:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair2); }
+.ov-top .dl-tile { width: 18px; height: 18px; border-radius: var(--r-1); font-size: var(--fs-meta); }
+.ov-top .q { font: 500 var(--fs-meta) var(--ui); }
+.ov-need { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: var(--r-2); background: color-mix(in srgb, var(--need) 10%, var(--raise)); color: var(--need-hi); font: 500 var(--fs-label) var(--ui); cursor: pointer; }
+.ov-need:hover { background: color-mix(in srgb, var(--need) 16%, var(--raise)); }
+.ov-need i { width: 6px; height: 6px; border-radius: 50%; background: var(--need); }
+
+/* the grid: cards of one height */
+/* rows keep the card's height and the grid scrolls: a short panel (a phone's) squashed every card to fit */
+.grid-overview { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); grid-auto-rows: max-content; gap: 12px; padding: 14px 16px 18px; }
+.ov-card { display: grid; grid-template-rows: 54px 116px 66px; min-width: 0; padding: 0; border: 0; border-radius: var(--r-3); background: var(--raise); color: inherit; font: inherit; text-align: left; overflow: hidden; cursor: pointer; animation: card-in .42s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 28ms); }
+.ov-card:hover { box-shadow: inset 0 0 0 1px var(--hair2); }
+.ov-card.st-needs-you { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--need) 45%, transparent); }
+.oc-h { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 0 12px; }
+.oc-h .dl-tile { --tile-bg: var(--raise); }
+.oc-t { display: flex; flex-direction: column; min-width: 0; }
+.oc-t b { overflow: hidden; color: var(--ink); font: 500 var(--fs-ui)/17px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.oc-t span { overflow: hidden; color: var(--ink4); font: 400 var(--fs-meta)/14px var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.oc-n { color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+/* the well: main and its agents, flat dots on hairlines */
+.oc-well { position: relative; margin: 0 12px; border-radius: var(--r-2); background: color-mix(in srgb, var(--bg) 50%, transparent); overflow: hidden; }
+.oc-lines { position: absolute; inset: 0; }
+.oc-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--c); }
+.oc-dot.main { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+.oc-dot.live::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); animation: oc-breathe 1.8s ease-in-out infinite; }
+@keyframes oc-breathe { 50% { inset: -7px; opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .oc-dot.live::after { animation: none; } }
+.ov-card.st-idle .oc-well { opacity: .55; }
+/* what it's doing now, then what it last said */
+.oc-f { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 0 12px 2px; }
+.oc-act { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink3); font: 400 var(--fs-meta) var(--ui); white-space: nowrap; }
+.oc-act svg { flex: none; color: var(--f, var(--ink3)); }
+.oc-act > span { overflow: hidden; text-overflow: ellipsis; }
+.oc-act.need { color: var(--need-hi); }
+.oc-act.need svg { color: var(--need); }
+.oc-act.quiet { color: var(--ink4); font: 400 var(--fs-label) var(--ui); }
+.oc-say { overflow: hidden; color: var(--ink2); font: 400 var(--fs-ui)/1.45 var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+/* the card's summary is Claude Code's recap when there is one: its mark, as the CLI shows it */
+.oc-say.recap::before { content: "\203B\00a0"; color: color-mix(in srgb, var(--cora) 75%, var(--ink3)); }
+.grid-overview .empty { color: var(--ink4); font: 400 var(--fs-ui) var(--ui); }
+
+/* the galaxy: its labels in the language (the space itself is unchanged) */
+/* a star's name and its cluster's keep clear of each other (the projector's declutter sets --dy) */
+
+/* the strip in a narrow window: its figures and its busiest sessions are cut at the edge, never drawn over each other
+   (the week's bars ran under "Most today", and on a phone the totals did) */
+.ov-stats { flex: 0 1 auto; overflow: hidden; white-space: nowrap; }
+.ov-stats > * { flex: none; }
+.ov-most { flex: 0 1 auto; overflow: hidden; white-space: nowrap; }
+.ov-most > * { flex: none; }
+@media (max-width: 640px) {
+  .ov-most .ov-sl, .ov-most .ov-top { display: none; }
+}

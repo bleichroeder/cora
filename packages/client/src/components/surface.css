@@ -1,0 +1,110 @@
+/* ---------- a session's three views (its own page, its board, its browser), and the session's hand on its page ---------- */
+.sf-switch { flex: none; align-items: center; max-width: 46%; }
+.sf-switch .seg-b { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 9px; white-space: nowrap; }
+.sf-switch .seg-b svg { flex: none; opacity: .8; }
+.sf-own { min-width: 0; }
+.sf-t { min-width: 0; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.sf-ic { flex: none; color: var(--sc, var(--cora)); }
+.sf-own.fresh .sf-ic { animation: sf-new 1.6s ease-in-out infinite; }
+@keyframes sf-new { 50% { opacity: .35; } }
+.sf-own.fresh { color: var(--ink); }
+@keyframes sf-fresh { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--sc, var(--cora)) 0%, transparent); transform: scale(1.25); } }
+
+/* nothing drawn yet: a drafting grid that fades toward the edges, lit faintly in the session's colour */
+.sf-empty { position: absolute; inset: 0; z-index: 6; overflow: hidden; background-color: var(--nav); }
+.fx-waves { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* the session changed what its page shows: the line between its Flux and its transcript lights in its colour and a
+   light runs down it, once. Nothing is put over the page (a chip there sat on what it was showing). */
+.viewer .sf-hand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.focus > .drag-col { position: relative; overflow: hidden; }
+.focus > .drag-col::before { content: ''; position: absolute; left: 2px; top: 0; bottom: 0; width: 2px; background: var(--sc, var(--cora)); opacity: 0; transition: opacity var(--dur-3, .4s); }
+.focus:has(.viewer.writing) > .drag-col::before { opacity: .7; }
+.focus:has(.viewer.writing) > .drag-col::after { content: ''; position: absolute; left: 1px; top: 0; width: 4px; height: 26%; border-radius: 2px; background: linear-gradient(transparent, color-mix(in srgb, var(--sc, var(--cora)) 45%, #fff), transparent); animation: sf-run 1.5s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes sf-run { from { transform: translateY(-100%); } to { transform: translateY(400%); } }
+/* a phone or tablet has no such line: the page's top edge does it */
+.app.tablet .viewer::after { content: ''; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 2px; background: var(--sc, var(--cora)); pointer-events: none; opacity: 0; }
+.app.tablet .viewer.writing::after { animation: sf-edge 1.6s ease-out; }
+@keyframes sf-edge { 0% { opacity: 0; } 18% { opacity: 1; } 100% { opacity: 0; } }
+
+/* its own page beside the session: no title bar. One quiet button brings what you can do with it */
+.viewer.bare .viewer-h { position: absolute; top: 8px; right: 46px; z-index: 5; display: none; height: 34px; padding: 0 4px; border: 0; border-radius: var(--r-3); background: var(--raise2); box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 0 0 0 1px var(--hair2); }
+.viewer.bare.tools .viewer-h { display: flex; max-width: calc(100% - 60px); overflow-x: auto; }
+.viewer.bare .viewer-h > .vw-tile, .viewer.bare .viewer-h > .vw-t, .viewer.bare .viewer-h > .spacer, .viewer.bare .viewer-h > .vw-i:last-child { display: none; }
+.sf-more { position: absolute; top: 9px; right: 10px; z-index: 5; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-2); background: color-mix(in srgb, var(--raise2) 80%, transparent); color: var(--ink3); opacity: .55; transition: opacity var(--dur-1), color var(--dur-1); }
+.sf-more:hover, .sf-more[aria-expanded='true'] { opacity: 1; color: var(--ink); }
+
+/* something else altogether: it opens out of the session's mark in the header, its colour leading the edge */
+.viewer.writing.new .viewer-body { animation: sf-unfold .34s cubic-bezier(.2, .7, .2, 1); }
+@keyframes sf-unfold { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sf-own.fresh .sf-ic, .focus:has(.viewer.writing) > .drag-col::after, .viewer.writing::after, .viewer.writing.new .viewer-body { animation: none; }
+}
+
+/* asking about something on the page: Pick, beside the page's own button */
+.sf-more.sf-pick { right: 46px; }
+.viewer.fx-full > .sf-more.sf-close { right: 82px; }
+.viewer.fx-full.tools > .sf-close { display: none; }
+.sf-more.sf-pick.on { opacity: 1; color: var(--sc, var(--cora)); background: color-mix(in srgb, var(--sc, var(--cora)) 16%, var(--raise2)); }
+.viewer.bare.tools .sf-pick { display: none; }
+/* its versions, as a line under the page */
+.sf-scrub { flex: none; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 8px 0 6px; border-top: 1px solid var(--hair); background: var(--nav); color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.sf-track { position: relative; flex: 1; min-width: 60px; height: 22px; margin: 0 8px; }
+.sf-track::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; border-radius: 1px; background: var(--hair2); }
+.sf-dot { position: absolute; top: 0; width: 22px; height: 22px; margin-left: -11px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sf-dot::after { content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink3); box-shadow: 0 0 0 3px var(--nav); transition: transform var(--dur-1), background var(--dur-1); }
+.sf-dot.later::after { background: var(--raise3); }
+.sf-dot.on::after { background: var(--sc, var(--cora)); transform: scale(1.35); }
+.sf-dot:hover::after { background: var(--ink); }
+.sf-dot:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: -4px; border-radius: 50%; }
+.sf-when { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sf-now { flex: none; height: 24px; padding: 0 9px; border: 0; border-radius: var(--r-1); background: var(--raise2); color: var(--ink); font: 500 var(--fs-meta) var(--ui); cursor: pointer; }
+.sf-now:hover { background: var(--raise3); }
+.vw-n { height: 24px; padding: 0 5px; border: 0; border-radius: var(--r-1); background: none; color: inherit; font: inherit; cursor: pointer; }
+.vw-n:hover { background: var(--raise3); color: var(--ink); }
+@media (pointer: coarse) { .sf-scrub { height: 46px; } }
+
+/* a session's Flux: its pages. One that needs the whole space has it; small ones are cards on a canvas, each the size
+   of what is on it, placed by what is already there. The canvas is moved by its grid when it is larger than the window */
+.fx-stack { position: absolute; inset: 0; z-index: 6; overflow: hidden; background-color: var(--nav); touch-action: none; }
+.fx-stack.roams { cursor: grab; }
+.fx-stack.grab { cursor: grabbing; user-select: none; }
+.fx-canvas { position: absolute; inset: 0; }
+/* (while it is dragged, what is on the cards does not take the pointer) */
+.fx-canvas.grab > .viewer { pointer-events: none; }
+/* (out of sight, but laid out in a frame of its own: it is measured there, the same whatever the window) */
+.fx-canvas > .viewer.fx-off { inset: 0 auto auto 0; width: 560px; height: 720px; opacity: 0; pointer-events: none; z-index: 0; }
+.fx-canvas > .viewer.fx-card { inset: 0 auto auto 0; overflow: hidden; border-radius: var(--r-4); cursor: default; background: var(--raise); box-shadow: 0 0 0 1px var(--hair); transition: transform .32s cubic-bezier(.2, .7, .2, 1), height .28s cubic-bezier(.2, .7, .2, 1), box-shadow var(--dur-2); animation: fx-in .3s ease-out; }
+@keyframes fx-in { from { opacity: 0; } }
+.fx-canvas > .viewer.fx-card.leaving { animation: fx-out .2s ease-in forwards; pointer-events: none; }
+@keyframes fx-out { to { opacity: 0; } }
+.fx-canvas > .viewer.fx-card.on:not(:only-child) { box-shadow: 0 0 0 1px var(--hair2); }
+/* a card the session just changed: its colour washes over it once. One that has just come fades in, nothing more */
+.fx-canvas > .viewer.fx-card::before { content: ''; position: absolute; inset: 0; z-index: 3; background: var(--sc, var(--cora)); opacity: 0; pointer-events: none; }
+.fx-canvas > .viewer.fx-card.writing.swap::before, .fx-canvas > .viewer.fx-card.writing.data::before { animation: fx-wash .9s ease-out; }
+@keyframes fx-wash { from { opacity: .2; } to { opacity: 0; } }
+.fx-canvas > .viewer.fx-card.writing.new .viewer-body { animation: none; }
+/* (a card is as tall as what is on it: it scrolls only once it is as big as a card gets. A scrollbar that came and
+   went would change the width its text wraps at, and so its height, and back) */
+.fx-canvas > .viewer.fx-card:not(.capped) > .viewer-body { overflow: hidden; }
+.fx-canvas > .viewer.fx-card .doc { padding: 22px 26px 24px; }
+.fx-canvas > .viewer.fx-card .doc .md { max-width: none; margin: 0; }
+.fx-canvas > .viewer.fx-card .doc .md > :last-child { margin-bottom: 0; }
+/* a card's own buttons: there when you are on it */
+.fx-canvas > .viewer.fx-card > .sf-more { top: 6px; width: 28px; height: 28px; opacity: 0; background: var(--raise2); }
+.fx-canvas > .viewer.fx-card > .sf-more:not(.sf-pick):not(.sf-close) { right: 36px; }
+.fx-canvas > .viewer.fx-card > .sf-more.sf-pick { right: 66px; }
+.fx-canvas > .viewer.fx-card > .sf-more.sf-close { right: 6px; }
+.fx-canvas > .viewer.fx-card:hover > .sf-more, .fx-canvas > .viewer.fx-card > .sf-more:focus-visible, .fx-canvas > .viewer.fx-card.tools > .sf-more, .fx-canvas > .viewer.fx-card > .sf-pick.on { opacity: .9; }
+.fx-canvas > .viewer.fx-card > .sf-more:hover { opacity: 1; }
+.fx-canvas > .viewer.fx-card.tools { overflow: visible; z-index: 7; }
+.fx-canvas > .viewer.fx-card.tools > .viewer-h { top: 38px; right: 6px; max-width: min(520px, 80vw); }
+.fx-canvas > .viewer.fx-card.tools > .sf-close { display: none; }
+@media (pointer: coarse) { .fx-canvas > .viewer.fx-card > .sf-more { opacity: .7; } }
+/* the map: the whole canvas, its cards, the part you see */
+.fx-map { position: absolute; right: 12px; bottom: 12px; z-index: 8; border-radius: var(--r-2); background: color-mix(in srgb, var(--raise2) 88%, transparent); box-shadow: 0 8px 24px rgba(0, 0, 0, .4), 0 0 0 1px var(--hair2); cursor: pointer; overflow: hidden; touch-action: none; }
+.fx-map > i { position: absolute; border-radius: 1.5px; background: var(--ink4); }
+.fx-map > i.on { background: var(--ink3); }
+.fx-map > b { position: absolute; border-radius: 2px; box-shadow: inset 0 0 0 1.5px var(--sc, var(--cora)); background: color-mix(in srgb, var(--sc, var(--cora)) 10%, transparent); }
+.viewer.bare .html-frame { transition: opacity .16s; }
+@media (prefers-reduced-motion: reduce) { .fx-canvas > .viewer.fx-card { transition: none; animation: none; } .fx-canvas > .viewer.fx-card::before { animation: none !important; } }

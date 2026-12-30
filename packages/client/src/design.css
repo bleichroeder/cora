@@ -1,0 +1,117 @@
+/* ---------- Cora's design language: the tokens every part uses (docs/design-language.md) ---------- */
+:root {
+  --ui: 'Inter Variable', system-ui, sans-serif;
+  --code: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* surfaces: one family of neutral near-blacks (the Graphite scheme, the default) */
+  --nav: #0f0f12;
+  --raise: #16161a;
+  --raise2: #1d1d22;
+  --hair: rgba(255, 255, 255, .06);
+  --hair2: rgba(255, 255, 255, .095);
+  /* ink */
+  --ink: #e6ebf2;
+  --ink2: #a4afbf;
+  --ink3: #8b96a8;
+  --ink4: #788396;
+  /* meaning only */
+  --work: #3fb950;
+  --need: #f85149;
+  /* every scrollbar's thumb (thin, on a clear track) */
+  --scroll-thumb: #2a2a31;
+  --think: #d29922;
+  --cora: #818cf8;
+  /* Cora's colour (Settings > Cora: yours to pick), and its shades: light for words, dim for edges, deep for fills */
+  --cora-hi: color-mix(in srgb, var(--cora) 45%, #fff);
+  --cora-dim: color-mix(in srgb, var(--cora) 42%, var(--nav));
+  --cora-deep: color-mix(in srgb, var(--cora) 14%, var(--bg));
+  --run: #60a5fa;
+  --jira: #a8c7fa;
+  /* each meaning's light shade, for words on its own tint, and two quiet greys for dots and solid edges: the only
+     tints there are (parts used to write their own) */
+  --work-hi: color-mix(in srgb, var(--work) 55%, #fff);
+  --need-hi: color-mix(in srgb, var(--need) 50%, #fff);
+  --think-hi: color-mix(in srgb, var(--think) 55%, #fff);
+  --run-hi: color-mix(in srgb, var(--run) 55%, #fff);
+  --mute: color-mix(in srgb, var(--ink4) 60%, var(--bg));
+  --edge: color-mix(in srgb, var(--ink4) 30%, var(--bg));
+
+  /* the first generation's names, still written across the older parts: each is now the language's own colour, so
+     there is one palette (--bg stays: the page behind everything) */
+  --mono: var(--code);
+  --bg: #09090b;
+  --panel: var(--nav);
+  --panel2: var(--nav);
+  --line: var(--hair2);
+  --text: var(--ink);
+  --bright: var(--ink);
+  --dim: var(--ink3);
+  --amber: var(--think);
+  --red: var(--need);
+  --blue: var(--run);
+
+  /* the accent: what is chosen, on, or holds the keyboard. It is Cora's colour, which is the user's to change.
+     Blue (--run) means running and nothing else */
+  --accent: var(--cora);
+  /* a control's fill when the pointer is on it, and the one solid button a surface has (its main action) */
+  --raise3: color-mix(in srgb, var(--ink) 7%, var(--raise2));
+  --accent-solid: color-mix(in srgb, var(--cora) 70%, #0b0b12);
+  --accent-solid-hi: color-mix(in srgb, var(--cora) 82%, #0b0b12);
+  --accent-line: color-mix(in srgb, var(--cora) 55%, transparent);
+  --accent-bg: color-mix(in srgb, var(--cora) 12%, var(--raise2));
+  --accent-ring: color-mix(in srgb, var(--cora) 75%, transparent);
+
+  /* v2's scales: the only sizes new work uses. Nothing reads them yet */
+  --r-1: 4px; --r-2: 6px; --r-3: 8px; --r-4: 10px; --r-pill: 999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --fs-meta: 11px; --fs-label: 12px; --fs-ui: 13px; --fs-read: 14px; --fs-title: 16px; --fs-page: 20px;
+  --dur-1: 120ms; --dur-2: 200ms; --dur-3: 320ms;
+}
+
+/* Schemes (Settings > Appearance): the same language on another family of surfaces. A scheme changes the page, the
+   three surfaces, the hairlines and the scrollbar, and nothing else: ink, the accent and the colours that mean
+   something stay. Graphite is the default, above. (Kept in step with SCHEMES in shared/src/brand.ts, which names them
+   and gives Settings its previews.) */
+:root[data-scheme='midnight'] { --bg: #06090f; --nav: #0b0e14; --raise: #11151d; --raise2: #161b25; --hair: rgba(148, 163, 184, .09); --hair2: rgba(148, 163, 184, .14); --scroll-thumb: #1d2430; }
+:root[data-scheme='black'] { --bg: #000; --nav: #050506; --raise: #0c0c0f; --raise2: #131317; --hair: rgba(255, 255, 255, .085); --hair2: rgba(255, 255, 255, .14); --scroll-thumb: #24242a; }
+:root[data-scheme='slate'] { --bg: #0f131a; --nav: #141922; --raise: #1a202b; --raise2: #212835; --hair: rgba(160, 175, 200, .11); --hair2: rgba(160, 175, 200, .17); --scroll-thumb: #2c3545; }
+:root[data-scheme='plum'] { --bg: #0a0710; --nav: #100c18; --raise: #171122; --raise2: #1e172b; --hair: rgba(190, 165, 225, .1); --hair2: rgba(190, 165, 225, .16); --scroll-thumb: #2a2139; }
+:root[data-scheme='forest'] { --bg: #060b09; --nav: #0a110e; --raise: #101915; --raise2: #15211b; --hair: rgba(150, 190, 170, .095); --hair2: rgba(150, 190, 170, .15); --scroll-thumb: #1f2e27; }
+:root[data-scheme='ember'] { --bg: #0c0806; --nav: #120d0a; --raise: #1a1410; --raise2: #221a15; --hair: rgba(215, 180, 150, .095); --hair2: rgba(215, 180, 150, .15); --scroll-thumb: #30251e; }
+
+/* One scrollbar everywhere: thin, its thumb the theme's, the track clear. Places that hide theirs (tab strips, the
+   timeline) say so themselves. Explain pages get the same (lib/explainShim.ts). */
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+/* numbers keep their column in the UI face: counts, times and sizes sit in rows that update in place, so every digit
+   is one width. Important because the font shorthand, written on most rules, resets it */
+*, ::before, ::after { font-variant-numeric: tabular-nums !important; }
+
+/* a dropdown's open list (the Crew's lead and To:, and every other select): the app's raised surface and ink, not
+   the browser's grey list */
+select option, select optgroup { background-color: var(--raise2); color: var(--ink); }
+select option:disabled { color: var(--ink4); }
+
+/* where the keyboard is: one ring, in the accent, on anything that takes focus. :where() keeps it at no specificity,
+   so a part that draws its own focus (a field that lights its border, the composer) still wins */
+:where(button, a, input, select, textarea, summary, [role='button'], [role='tab'], [role='menuitem'], [tabindex]):focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; }
+:where(input, select, textarea):focus-visible { outline-offset: 0; }
+
+/* the same button everywhere: a raised surface, an inset hairline */
+.dl-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--raise); color: var(--ink); font: 500 12px var(--ui); cursor: pointer; }
+.dl-btn:hover { background: var(--raise2); }
+.dl-btn.on { background: var(--accent-bg); }
+
+/* a session's tile: its colour and initial, its state on the corner */
+.dl-tile { position: relative; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: color-mix(in srgb, var(--sc) 16%, #0b0f16); color: color-mix(in srgb, var(--sc) 80%, white); font: 500 12px var(--ui); }
+.dl-tile > i { position: absolute; right: -3px; bottom: -3px; display: none; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--tile-bg, var(--nav)); }
+.dl-tile.work > i { display: block; background: var(--work); }
+.dl-tile.think > i { display: block; background: var(--think); }
+.dl-tile.need > i { display: block; background: var(--need); }
+
+/* a status glyph: spinning while it runs, a dot with a halo when it's done */
+.dl-glyph { position: relative; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.dl-glyph.run { border: 1.6px solid color-mix(in srgb, var(--run) 30%, transparent); border-top-color: var(--run); animation: dl-spin 1s linear infinite; }
+.dl-glyph.ok { background: radial-gradient(circle, var(--work) 0 2.5px, color-mix(in srgb, var(--work) 22%, transparent) 3px); }
+.dl-glyph.bad { background: radial-gradient(circle, var(--need) 0 2.5px, color-mix(in srgb, var(--need) 25%, transparent) 3px); }
+.dl-glyph.idle { background: radial-gradient(circle, var(--ink3) 0 2.5px, transparent 3px); }
+@keyframes dl-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dl-glyph.run { animation: none; } }

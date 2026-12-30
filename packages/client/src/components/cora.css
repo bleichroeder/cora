@@ -1,0 +1,364 @@
+/* ---------- Cora: the eye (top of the left nav) and its console ---------- */
+.cora-lens { --c: var(--cora); --lvl: 0; position: relative; display: inline-block; flex: none; border-radius: 50%;
+  /* the bezel: brushed metal, lit from the top left */
+  background: conic-gradient(from 210deg, var(--mute), var(--text) 10%, var(--mute) 22%, var(--raise2) 42%, #1f2937 58%, var(--ink3) 76%, var(--edge) 88%, var(--mute));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .7), 0 1px 2px rgba(0, 0, 0, .8), 0 0 calc(10px + var(--lvl) * 14px) color-mix(in srgb, var(--c) calc(30% + var(--lvl) * 40%), transparent); }
+/* the glass: near black, a faint tint of the light behind it, fine concentric rings */
+.cl-glass { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden;
+  background: repeating-radial-gradient(circle, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px), radial-gradient(circle, color-mix(in srgb, var(--c) 34%, var(--bg)) 0, color-mix(in srgb, var(--c) 8%, var(--bg)) 46%, #000 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .9), inset 0 2px 5px rgba(0, 0, 0, .9); }
+/* the iris: a hot core in the light's colour, blooming out */
+.cl-iris { position: absolute; inset: 24%; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 8%, color-mix(in srgb, var(--c) 30%, white) 16%, var(--c) 34%, color-mix(in srgb, var(--c) 45%, #000) 62%, transparent 74%);
+  box-shadow: 0 0 6px var(--c), 0 0 16px color-mix(in srgb, var(--c) 55%, transparent);
+  transform: scale(calc(1 + var(--lvl) * .32)); animation: cl-breathe 4s ease-in-out infinite; }
+.cl-ring { position: absolute; inset: 14%; border-radius: 50%; opacity: 0;
+  background: conic-gradient(from 0deg, transparent 0 60%, color-mix(in srgb, var(--c) 85%, white) 82%, transparent 100%);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%, #000 71%, transparent 73%); mask: radial-gradient(circle, transparent 62%, #000 64%, #000 71%, transparent 73%); }
+/* reflections on the glass: a curved highlight at the top left, a small one opposite */
+.cl-glint { position: absolute; inset: 13%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse 46% 28% at 36% 22%, rgba(255, 255, 255, .24), rgba(255, 255, 255, .04) 60%, transparent 72%), radial-gradient(circle at 72% 76%, rgba(255, 255, 255, .16) 0 5%, transparent 9%); }
+@keyframes cl-breathe { 50% { filter: brightness(1.3) saturate(1.15); } }
+@keyframes cl-spin { to { transform: rotate(360deg); } }
+.cora-lens.st-listening { --c: #a78bfa; }
+.cora-lens.st-listening .cl-iris, .cora-lens.speaking .cl-iris { animation: none; transition: transform .07s linear; }
+.cora-lens.st-thinking { --c: var(--think); }
+.cora-lens.st-thinking .cl-ring { opacity: 1; animation: cl-spin 1.4s linear infinite; }
+.cora-lens.st-needs-you { --c: var(--need); }
+.cora-lens.st-needs-you .cl-iris { animation-duration: 1.4s; }
+.cora-lens.st-starting { --c: var(--cora); }
+.cora-lens.st-starting .cl-iris { animation: cl-breathe 1.2s ease-in-out infinite; opacity: .55; }
+.cora-lens.st-error { --c: #b91c1c; }
+.cora-lens.st-error .cl-iris { animation: none; opacity: .5; }
+.cora-lens.st-off { --c: var(--ink4); filter: grayscale(.8) brightness(.75); box-shadow: 0 0 0 1px rgba(0, 0, 0, .7); }
+.cora-lens.st-off .cl-iris { animation: none; opacity: .45; }
+@media (prefers-reduced-motion: reduce) { .cl-iris, .cl-ring { animation: none !important; } }
+
+/* the bridge at the top of the nav: Cora's lens with your sessions circling it, its words, and Talk and Brief */
+.cora-bridge { --c: var(--cora); position: relative; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 8px 8px 6px; padding: 10px 10px 10px; border: 1px solid color-mix(in srgb, var(--c) 26%, var(--line)); border-radius: var(--r-4);
+  background: radial-gradient(240px 140px at 50% 58px, color-mix(in srgb, var(--c) 13%, transparent), transparent 70%), var(--bg); margin-bottom: 12px; transition: border-color var(--dur-3), box-shadow var(--dur-3); }
+.cora-bridge.on { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); }
+.cora-bridge.st-listening { --c: #a78bfa; }
+.cora-bridge.st-thinking { --c: var(--think); }
+.cora-bridge.st-needs-you { --c: var(--need); }
+.cora-bridge.st-error { --c: #b91c1c; }
+.cora-bridge.off { --c: var(--mute); }
+.cb-orbit { position: relative; display: grid; place-items: center; width: 108px; height: 108px; margin-top: 2px; }
+.cb-orbit::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c) 22%, transparent); animation: cl-spin 60s linear infinite; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .cb-orbit::before { animation: none; } }
+.cb-lens { display: grid; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.cb-lens:hover .cora-lens { filter: brightness(1.12); }
+.cb-dots { position: absolute; inset: 0; pointer-events: none; }
+.cb-dot { position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px; padding: 0; border: 0; border-radius: 50%; background: var(--mute); cursor: pointer; pointer-events: auto; transform: rotate(var(--a)) translate(var(--orbit-r, 54px)) rotate(calc(var(--a) * -1)); transition: transform .5s; }
+.cb-dot:hover { box-shadow: 0 0 0 2px var(--ink); }
+.cb-dot.w { background: var(--work); }
+.cb-dot.n { background: var(--red); animation: cb-pulse 1.4s ease-in-out infinite; }
+@keyframes cb-pulse { 50% { box-shadow: 0 0 2px var(--red), 0 0 16px var(--red); } }
+.cb-t { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: center; cursor: pointer; }
+.cb-name { display: inline-flex; align-items: center; gap: 8px; }
+.cb-name b, .cora-bridge.small b { font: 600 var(--fs-ui) var(--ui); letter-spacing: -.01em; color: var(--ink); }
+/* Cora's words: a short glowing hairline under its status, then a three-line space with the words centred in it
+   (every line centred), brighter than the status; a faint hint once they've cleared */
+.cb-words { position: relative; width: 100%; height: calc(3 * 12.5px * 1.5 + 12px); display: flex; align-items: center; justify-content: center; padding: 10px 6px 0; text-align: center; }
+.cb-words::before { content: ''; position: absolute; top: 3px; left: 50%; width: 36px; height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 60%, transparent), transparent); }
+.cb-words > span { width: 100%; text-align: center; color: var(--ink, var(--ink)); font: 500 var(--fs-ui)/1.5 var(--ui); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; animation: cbw-in .35s ease-out; }
+.cb-words.empty::before { opacity: .4; }
+.cb-words.empty > span { color: var(--ink4, var(--ink4)); font-weight: 400; font-size: var(--fs-label); text-shadow: none; }
+.cb-words .interim { color: var(--ink3, var(--ink3)); }
+@keyframes cbw-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+.cb-acts { display: flex; gap: 5px; width: 100%; }
+.cb-chip { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 26px; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--r-pill); background: rgba(8, 13, 24, .85); color: var(--ink2); font: var(--fs-meta) var(--ui); white-space: nowrap; cursor: pointer; }
+.cb-chip:hover:not(:disabled) { color: var(--ink); border-color: color-mix(in srgb, var(--c) 50%, var(--line)); }
+.cb-chip:disabled { color: var(--ink4); cursor: default; }
+.cb-chip.on { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+.cb-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: var(--r-pill); background: var(--need); color: #fff; font: 500 var(--fs-meta) var(--ui); }
+.cb-ib { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink4); cursor: pointer; }
+.cb-ib:hover { background: var(--raise2); color: var(--ink); }
+.cb-shrink { position: absolute; top: 6px; right: 6px; }
+/* one row: shrunk, or off */
+.cora-bridge.small { flex-direction: row; gap: 8px; padding: 6px 6px 6px 8px; border-radius: var(--r-3); }
+.cora-bridge.small .ce-st { flex: 1; min-width: 0; }
+.cora-bridge.off { cursor: pointer; color: inherit; }
+.cora-bridge.off b { color: var(--ink3); text-shadow: none; }
+.cb-off { flex: 1; text-align: left; font: var(--fs-meta) var(--ui); color: var(--ink4); }
+.cb-on { padding: 2px 9px; border: 1px solid var(--cora-dim); border-radius: var(--r-1); background: var(--cora-deep); color: var(--cora-hi); font-size: var(--fs-label); }
+.cora-bridge.off:hover .cb-on { border-color: var(--cora); }
+.ce-st { font: var(--fs-meta) var(--ui); color: color-mix(in srgb, var(--c) 80%, white); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .9; }
+.cora-bridge.st-error .ce-st { color: var(--red); }
+/* its voice: a small meter while it listens or speaks */
+.ce-wave { display: inline-flex; align-items: center; gap: 2px; height: 16px; flex: none; opacity: 0; transition: opacity var(--dur-2); }
+.ce-wave.on { opacity: 1; }
+.ce-wave i { display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--c); transition: height .07s linear; }
+
+.cora-console { position: absolute; left: 0; top: 0; bottom: 0; z-index: 37; display: flex; flex-direction: column; width: min(500px, calc(100% - 120px)); background: var(--bg); border-right: 1px solid color-mix(in srgb, var(--cora) 45%, transparent); box-shadow: 20px 0 50px rgba(0, 0, 0, .6), inset -1px 0 18px color-mix(in srgb, var(--cora) 6%, transparent); transform: translateX(-16px); opacity: 0; visibility: hidden; pointer-events: none; transition: transform var(--dur-2) ease-out, opacity var(--dur-2) ease-out, visibility 0s linear var(--dur-2); }
+.cora-console.on { transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition: transform var(--dur-2) ease-out, opacity var(--dur-2) ease-out; }
+.cc-h { flex: none; display: flex; align-items: center; gap: 9px; height: var(--hdr); box-sizing: border-box; padding: 0 8px 0 12px; border-bottom: 1px solid var(--line); }
+.cc-h b { font: 500 var(--fs-label) var(--ui); letter-spacing: .32em; color: var(--ink); }
+.cc-st { font: var(--fs-meta) var(--ui); color: var(--ink3); }
+.cc-err { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #2a0e0e; color: var(--need-hi); font: var(--fs-label) var(--ui); }
+.cc-err span { flex: 1; }
+.cc-body { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 8px; }
+.cc-empty { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 340px; text-align: center; color: var(--ink2); font-size: var(--fs-ui); line-height: 1.55; }
+.cc-empty p { margin: 0; }
+.cc-you { align-self: flex-end; max-width: 85%; padding: 8px 12px; border-radius: var(--r-3) var(--r-3) 3px var(--r-3); background: var(--cora-deep); border: 1px solid var(--cora-dim); color: #e0f2fe; font-size: var(--fs-ui); line-height: 1.5; white-space: pre-wrap; }
+.cc-cora { align-self: flex-start; max-width: 92%; color: var(--ink); font-size: var(--fs-read); line-height: 1.55; }
+.cc-cora .md > :first-child { margin-top: 0; }
+.cc-cora .md > :last-child { margin-bottom: 0; }
+.cc-act { align-self: flex-start; display: flex; align-items: center; gap: 4px; max-width: 100%; color: var(--ink4); font: var(--fs-meta) var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-act.failed { color: var(--red); }
+.cc-think { align-self: flex-start; padding: 4px 2px; }
+.cc-dots { display: inline-flex; gap: 4px; }
+.cc-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: cc-dot 1.2s ease-in-out infinite; }
+.cc-dots i:nth-child(2) { animation-delay: .15s; }
+.cc-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes cc-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+.cc-approvals { flex: none; display: flex; flex-direction: column; gap: 8px; max-height: 45%; overflow-y: auto; padding: 10px 12px; border-top: 1px solid color-mix(in srgb, var(--need) 22%, var(--hair2)); background: none; }
+.cc-card { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 0; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--think) 35%, transparent); animation: sd-in .2s ease-out; }
+.cc-card-h { display: flex; align-items: center; gap: 7px; color: var(--ink); font: 600 var(--fs-ui) var(--ui); }
+.cc-card-h b { color: var(--ink); font-weight: 600; }
+.cc-later { margin-left: auto; padding: 0 7px; border-radius: var(--r-2); background: #3b2a05; color: var(--think-hi); font-size: var(--fs-meta); }
+.cc-card-d { color: var(--ink2); font: var(--fs-meta) var(--ui); overflow-wrap: anywhere; }
+.cc-card-t { width: 100%; box-sizing: border-box; resize: vertical; padding: 8px 10px; border: 0; border-radius: var(--r-2); background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); font: var(--fs-ui)/1.5 var(--ui); outline: none; }
+.cc-card-t:focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--think) 50%, transparent); }
+.cc-card-a { display: flex; justify-content: flex-end; gap: 8px; }
+.cc-in { flex: none; padding: 10px 12px 12px; border-top: 1px solid var(--line); }
+.cc-inerr { margin-bottom: 6px; color: var(--need-hi); font: var(--fs-label) var(--ui); }
+.cc-row { display: flex; align-items: flex-end; gap: 6px; }
+.cc-row textarea { flex: 1; min-height: 38px; max-height: 160px; box-sizing: border-box; resize: none; padding: 9px 11px; border: 1px solid #1e3a4a; border-radius: var(--r-3); background: var(--bg); color: var(--ink); font: var(--fs-ui)/1.45 system-ui, sans-serif; outline: none; field-sizing: content; }
+.cc-row textarea:focus { border-color: var(--cora); box-shadow: 0 0 0 1px color-mix(in srgb, var(--cora) 25%, transparent); }
+.cc-mic, .cc-send { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid #1e3a4a; border-radius: var(--r-3); background: var(--raise); color: var(--cora-hi); cursor: pointer; }
+.cc-mic:hover, .cc-send:hover { border-color: var(--cora); }
+.cc-mic.on { background: #2e1065; border-color: #a78bfa; color: #ede9fe; }
+.cc-mic:disabled, .cc-send:disabled { opacity: .4; cursor: default; }
+
+/* Settings → Cora Orchestrator */
+.orch-status { display: inline-flex; align-items: center; gap: 8px; font: var(--fs-label) var(--ui); color: var(--text); }
+.set-input.orch-memory { width: 100%; min-height: 140px; resize: vertical; font: var(--fs-label)/1.5 var(--mono); }
+.orch-mem-a { display: flex; gap: 8px; margin-top: 6px; }
+
+/* its terminal asking something (the first start: trust this folder?) */
+.cc-ask { flex: none; display: flex; flex-direction: column; gap: 8px; margin: 0 12px 10px; padding: 10px 12px; border: 0; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--think) 35%, transparent); }
+.cc-ask-h { display: flex; align-items: center; gap: 7px; color: var(--think-hi); font: var(--fs-label) var(--ui); }
+.cc-ask pre { margin: 0; color: var(--ink); font: var(--fs-label)/1.5 var(--mono); white-space: pre-wrap; }
+.cc-ask-a { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.cc-h > * { flex: none; }
+.cc-h .cc-st { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-h .spacer { flex: 1 1 0; min-width: 4px; }
+.cc-away, .cc-stand { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px 0 6px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--raise); color: var(--ink2); font: var(--fs-meta) var(--ui); white-space: nowrap; cursor: pointer; }
+.cc-away:hover { color: var(--ink); border-color: var(--hair2); }
+.cc-knob { position: relative; width: 22px; height: 12px; border-radius: var(--r-pill); background: var(--line); transition: background var(--dur-1); }
+.cc-knob::after { content: ''; position: absolute; left: 2px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--dim); transition: transform var(--dur-1), background var(--dur-1); }
+.cc-away.on { color: var(--cora-hi); border-color: var(--cora-dim); background: var(--cora-deep); }
+.cc-away.on .cc-knob { background: var(--cora-dim); }
+.cc-away.on .cc-knob::after { transform: translateX(10px); background: var(--cora-hi); }
+.cc-stand { padding: 0 9px; border-radius: var(--r-1); color: var(--need-hi); border-color: #7f1d1d; background: #2a0a0a; }
+.cc-stand:hover { background: #450a0a; border-color: var(--need); }
+.cc-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-card.k-ask { border-color: #713f12; background: #0e0a04; }
+.cc-card.k-ask .cc-card-h { color: var(--think-hi); }
+.cc-talks { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 8px 12px 0; padding: 5px 8px; border: 1px solid var(--cora-dim); border-radius: var(--r-2); background: color-mix(in srgb, var(--cora) 4%, transparent); color: var(--cora-hi); font: var(--fs-meta) var(--ui); }
+.cc-talks .dim { color: var(--ink3); }
+.cc-talk { display: inline-flex; align-items: center; gap: 4px; padding: 1px 3px 1px 7px; border-radius: var(--r-1); background: var(--cora-deep); border: 1px solid var(--cora-dim); }
+.cc-talk .ct-name { border: 0; padding: 0; background: none; color: var(--cora-hi); font: inherit; cursor: pointer; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-talk .ct-name:hover { text-decoration: underline; }
+.cc-talk .ct-left { color: var(--cora); opacity: .7; }
+.cc-talk .ct-end { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 0; border-radius: var(--r-1); background: none; color: var(--cora-hi); cursor: pointer; }
+.cc-talk .ct-end:hover { background: var(--cora-dim); color: #ecfeff; }
+
+/* the window, while Away is on */
+.app.cora-in-control::after { content: ''; position: fixed; inset: 0; z-index: 400; pointer-events: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cora) 55%, transparent), inset 0 0 26px color-mix(in srgb, var(--cora) 22%, transparent); animation: cora-glow 3.2s ease-in-out infinite; }
+@keyframes cora-glow { 50% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cora) 80%, transparent), inset 0 0 40px color-mix(in srgb, var(--cora) 32%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .app.cora-in-control::after { animation: none; } }
+
+/* Settings → the folders Cora knows */
+.orch-repos { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.orch-repo { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 2px 4px 2px 8px; border: 1px solid var(--cora-dim); border-radius: var(--r-1); background: var(--cora-deep); color: var(--cora-hi); font: var(--fs-label) var(--mono); }
+.orch-add { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; margin-top: 6px; }
+.orch-add .set-input { flex: 1; min-width: 220px; }
+.orch-sugg { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.orch-chip { padding: 1px 8px; border: 1px dashed var(--edge); border-radius: var(--r-1); background: none; color: var(--ink2); font: var(--fs-meta) var(--ui); cursor: pointer; }
+.orch-chip:hover { color: var(--ink); border-color: var(--cora); }
+
+/* ---------- command mode: Cora, full screen ---------- */
+.cora-cmd { --c: var(--cora); position: fixed; inset: 0; z-index: 390; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, rgba(4, 8, 16, .93), rgba(2, 4, 9, .97) 70%);
+  backdrop-filter: blur(10px); color: var(--text); animation: cm-in .22s ease-out; }
+@keyframes cm-in { from { opacity: 0; transform: scale(1.015); } }
+.cora-cmd.st-listening { --c: #a78bfa; }
+.cora-cmd.st-thinking { --c: var(--think); }
+.cora-cmd.st-needs-you { --c: var(--need); }
+.cora-cmd.st-error { --c: #b91c1c; }
+/* the HUD rings round the lens */
+.cm-lens { position: relative; display: grid; place-items: center; margin: 10px 0 6px; }
+.cm-lens::before { content: ''; position: absolute; left: 50%; top: 50%; width: 620px; height: 620px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 14%, transparent), transparent 62%); pointer-events: none; }
+.cm-rings { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.cm-rings i { position: absolute; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); transform: translate(-50%, -50%); }
+.cm-rings i:nth-child(1) { width: 250px; height: 250px; border-style: dashed; animation: cm-spin 60s linear infinite; }
+.cm-rings i:nth-child(2) { width: 340px; height: 340px; border-color: color-mix(in srgb, var(--c) 12%, transparent); }
+.cm-rings i:nth-child(3) { width: 440px; height: 440px; border: 0; background: conic-gradient(from 0deg, transparent 0 85%, color-mix(in srgb, var(--c) 25%, transparent) 97%, transparent); -webkit-mask: radial-gradient(circle, transparent 69.5%, #000 70%, #000 70.6%, transparent 71%); mask: radial-gradient(circle, transparent 69.5%, #000 70%, #000 70.6%, transparent 71%); animation: cm-spin2 9s linear infinite; }
+@keyframes cm-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes cm-spin2 { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .cm-rings i { animation: none !important; } }
+.cm-h { position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 22px; }
+.cm-h b { font: 600 var(--fs-read) var(--ui); letter-spacing: -.01em; color: var(--ink); }
+.cm-tag { font: 500 var(--fs-label) var(--ui); color: var(--c); opacity: .8; }
+.cm-h .spacer { flex: 1; }
+.cm-btn { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border: 1px solid var(--line); border-radius: var(--r-2); background: rgba(8, 13, 24, .7); color: var(--text); font: var(--fs-label) var(--ui); cursor: pointer; }
+.cm-btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--c) 50%, var(--line)); color: var(--ink); }
+.cm-btn:disabled { opacity: .45; cursor: default; }
+.cm-btn.stand { border-color: #7f1d1d; color: var(--need-hi); }
+.cm-btn.ghost { background: none; }
+.cm-main { position: relative; display: grid; grid-template-columns: minmax(240px, 1fr) minmax(380px, 1.5fr) minmax(240px, 1fr); gap: 28px; min-height: 0; padding: 4px 26px 10px; }
+.cm-col { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.cm-col h3 { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; font: 500 var(--fs-label) var(--ui); color: var(--ink3); }
+.cm-col h3 span { color: var(--c); }
+.cm-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 1px solid #142033; border-radius: var(--r-2); background: rgba(8, 13, 24, .6); color: var(--text); text-align: left; cursor: pointer; }
+.cm-row:hover { border-color: color-mix(in srgb, var(--c) 45%, #142033); background: rgba(12, 19, 34, .8); }
+.cm-row.needs { border-color: #5b2323; color: var(--need-hi); }
+.cm-row-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cm-row-t b { color: var(--ink); font: 600 var(--fs-ui) system-ui, sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-row-t span { color: var(--ink3); font: var(--fs-meta) var(--ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-row.needs .cm-row-t span { color: var(--need-hi); }
+.cm-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mute); }
+.cm-row.st-working .cm-dot, .cm-row.st-thinking .cm-dot { background: var(--work); }
+.cm-row.st-needs-you .cm-dot { background: var(--red); }
+.cm-quiet { margin: 4px 2px; color: var(--ink4); font: var(--fs-label) var(--ui); }
+.cm-center { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 0; padding-top: 7vh; }
+.cm-center .cora-lens { position: relative; }
+.cm-state { font: 500 var(--fs-label) var(--ui); color: var(--c); }
+.cm-you { max-width: 620px; color: var(--ink3); font: var(--fs-ui)/1.5 system-ui, sans-serif; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cm-you::before { content: 'you: '; color: var(--ink4); font-family: var(--ui); }
+.cm-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; max-width: 640px; color: var(--ink4); font: var(--fs-meta) var(--ui); }
+.cm-acts span { display: inline-flex; align-items: center; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-reply { width: 100%; max-width: 680px; min-height: 0; overflow-y: auto; padding: 4px 6px; color: var(--ink); font-size: var(--fs-title); line-height: 1.6; }
+.cm-reply .cm-quiet { text-align: center; font-size: var(--fs-ui); }
+.cm-in { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 26px 18px; }
+.cm-input { display: flex; align-items: flex-end; gap: 8px; width: min(720px, 100%); padding: 8px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-radius: var(--r-4); background: rgba(5, 9, 17, .9); }
+.cm-input textarea { flex: 1; resize: none; max-height: 160px; min-height: 24px; padding: 6px 8px; border: 0; outline: none; background: none; color: var(--ink); font: var(--fs-title)/1.45 system-ui, sans-serif; field-sizing: content; }
+.cm-hint { color: var(--ink4); font: var(--fs-meta) var(--ui); }
+@media (max-width: 980px) { .cm-main { grid-template-columns: 1fr; overflow-y: auto; } .cm-rings { display: none; } .cm-center { order: -1; padding-top: 0; } }
+.cm-away { height: 28px; font-size: var(--fs-label); }
+/* the word alone is centred under the lens: the wave and the badge hang beside it, and its tracking's trailing space is taken back */
+.cora-bridge:not(.small) .cb-name { position: relative; gap: 0; }
+.cora-bridge:not(.small) .cb-name b { margin-right: 0; }
+.cora-bridge:not(.small) .cb-name > .ce-wave, .cora-bridge:not(.small) .cb-name > .cb-badge { position: absolute; top: 50%; transform: translateY(-50%); }
+.cora-bridge:not(.small) .cb-name > .ce-wave { left: calc(100% + 8px); }
+.cora-bridge:not(.small) .cb-name > .cb-badge { right: calc(100% + 8px); }
+
+/* what you're saying to Cora, on its card */
+.cora-bridge .cb-words.cb-heard > span { text-shadow: none; animation: none; }
+
+/* "Hey Cora": listening for it (Cora's colour), waiting, or muted */
+.cora-bridge .cb-wake { display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 6px; border-radius: 50%; color: var(--ink4); cursor: pointer; vertical-align: middle; }
+.cora-bridge .cb-wake.live { color: var(--cora); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 40%, transparent); }
+.cora-bridge .cb-wake.muted { opacity: .7; }
+.cora-bridge .cb-wake:hover { background: var(--raise2); color: var(--ink2); }
+.cora-bridge .cb-voice { margin-left: 2px; }
+.cora-bridge .cb-voice:not(.muted) { color: var(--ink3); }
+
+/* Settings › Cora › Work tools: adding one of your own */
+.orch-wt { display: grid; grid-template-columns: 180px 1fr; gap: 6px; width: 100%; }
+.orch-wt textarea { grid-column: 1 / -1; resize: vertical; }
+.orch-wt .btn { justify-self: start; }
+
+/* Cora's eye as a main agent's orb: a small canvas, larger than the orb so its glow spills out */
+.cora-orb { position: relative; display: inline-block; flex: none; }
+.cora-orb .co-canvas { position: absolute; top: 0; left: 0; display: block; pointer-events: none; }
+
+/* with the orb: the orb is the card. Bigger, the sessions around it small and quiet (drifting slowly; only someone
+   needing you is loud), the name a caption, Brief in the corner as you come near (holding the orb talks), and
+   its light on the card: brighter as it works, red when it needs you, dim as it sleeps */
+/* (scoped to the nav, where its surface rule would otherwise win: the orb's light on the nav's own surface) */
+.rail .cora-bridge.orb-mode { --orb-glow: .35; background: radial-gradient(230px 185px at 50% 84px, color-mix(in srgb, var(--orb-tint, var(--cora)) calc(var(--orb-glow) * 26%), transparent), transparent 72%); box-shadow: none; gap: 4px; padding-top: 14px; }
+.cora-bridge.orb-mode .cb-orbit { --orbit-r: 80px; width: 168px; height: 168px; margin-top: 0; }
+.cora-bridge.orb-mode .cb-orbit::before { inset: 4px; border-color: color-mix(in srgb, var(--cora) 14%, transparent); }
+.cora-bridge.orb-mode .cb-dots { animation: cl-spin 240s linear infinite; }
+.cora-bridge.orb-mode .cb-dot { width: 6px; height: 6px; margin: -3px; background: var(--edge); opacity: .8; }
+.cora-bridge.orb-mode .cb-dot.w { background: color-mix(in srgb, var(--work) 70%, var(--raise2)); box-shadow: none; }
+.cora-bridge.orb-mode .cb-dot.n { width: 8px; height: 8px; margin: -4px; opacity: 1; }
+.cora-bridge.orb-mode .cb-dot:hover { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
+.cora-bridge.orb-mode .cb-name b { font-size: var(--fs-label); letter-spacing: 0; color: var(--ink2); text-shadow: none; }
+.cora-bridge.orb-mode .ce-st { font-size: var(--fs-meta); }
+.cora-bridge.orb-mode .cb-words { padding-top: 8px; }
+.cora-bridge.orb-mode .cb-words.empty > span { opacity: .8; }
+.cora-bridge .cb-corner { position: absolute; top: 6px; left: 6px; display: flex; gap: 2px; opacity: 0; transition: opacity var(--dur-2); }
+.cora-bridge.orb-mode:hover .cb-corner, .cora-bridge .cb-corner:focus-within { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cora-bridge.orb-mode .cb-dots { animation: none; } }
+.cora-bridge.orb-mode .cb-acts { display: none; }
+.cora-bridge .cb-corner { z-index: 2; }
+.cora-bridge.orb-mode:not(:hover) .cb-corner { pointer-events: none; }
+
+/* Cora's orb as a still icon (its console): a lit sphere in Cora's colour; it breathes while thinking, red when it needs you */
+.orb-glyph { --g: var(--cora); position: relative; display: inline-block; flex: none; border-radius: 50%; background: radial-gradient(circle at 36% 30%, color-mix(in srgb, #fff 55%, var(--g)) 0, var(--g) 38%, color-mix(in srgb, var(--g) 55%, var(--nav)) 78%, color-mix(in srgb, var(--g) 35%, var(--bg)) 100%); box-shadow: 0 0 0 1px color-mix(in srgb, var(--g) 30%, transparent), 0 0 12px color-mix(in srgb, var(--g) 45%, transparent); transition: box-shadow var(--dur-3); }
+.orb-glyph::after { content: ''; position: absolute; inset: 14% 22% 52% 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .55), transparent); filter: blur(1px); }
+.orb-glyph.st-thinking { animation: orb-glyph-breathe 2.4s ease-in-out infinite; }
+.orb-glyph.st-listening { --g: #a78bfa; }
+.orb-glyph.st-needs-you { --g: var(--need); }
+.orb-glyph.st-off, .orb-glyph.st-error, .orb-glyph.st-starting { --g: var(--ink4); }
+@keyframes orb-glyph-breathe { 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--g) 45%, transparent), 0 0 20px color-mix(in srgb, var(--g) 70%, transparent); transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .orb-glyph { animation: none !important; } }
+
+/* a session not open beside Cora's card reaching Cora: a soft ring of its colour around the orb (the arms between
+   Cora's card and the open session's are the orbs' own: CoraOrb) */
+.cb-reach { position: absolute; left: 50%; top: 50%; width: 128px; height: 128px; margin: -64px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--reach) 70%, transparent), 0 0 22px 2px color-mix(in srgb, var(--reach) 40%, transparent), inset 0 0 18px color-mix(in srgb, var(--reach) 25%, transparent); animation: cb-reach-in .9s ease-out; }
+@keyframes cb-reach-in { from { opacity: 0; transform: scale(.92); } }
+
+/* Cora's orb wears its crown (CoraCrown): your sessions ride its rings, so the flat dots and the dashed ring go */
+.cora-bridge.orb-mode .cb-dots, .cora-bridge.orb-mode .cb-orbit::before { display: none; }
+
+/* worktrees done (merged, clean, nobody in them): a quiet line on Cora's card, to its board to clean them up */
+.cb-nudge { display: flex; align-items: center; gap: 7px; width: 100%; margin-top: 8px; padding: 7px 10px; border: 0; border-radius: var(--r-2); background: color-mix(in srgb, var(--cora) 9%, var(--raise)); color: var(--ink2); font: 500 var(--fs-label) var(--ui); text-align: left; cursor: pointer; }
+.cb-nudge:hover { background: color-mix(in srgb, var(--cora) 14%, var(--raise)); }
+.cb-nudge i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--cora); }
+.cb-nudge u { margin-left: auto; color: var(--ink); font-weight: 600; text-decoration: none; }
+
+/* Cora's card, compact (the default): the eye beside its name, state and words, and Talk and Brief
+   in a row under them, always in reach. Everything the full card does is here; only the crown and the reach between the
+   cards are the full card's. Written after the orb's rules, which it resizes */
+.cora-bridge.compact, .rail .cora-bridge.compact { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px 10px; padding: 12px; }
+.rail .cora-bridge.compact.orb-mode { background: radial-gradient(150px 110px at 38px 38px, color-mix(in srgb, var(--orb-tint, var(--cora)) calc(var(--orb-glow) * 26%), transparent), transparent 72%); }
+.cora-bridge.compact .cb-orbit, .cora-bridge.compact.orb-mode .cb-orbit { --orbit-r: 26px; grid-column: 1; grid-row: 1; width: 52px; height: 52px; margin: 0; }
+.cora-bridge.compact .cb-dot { width: 6px; height: 6px; margin: -3px; }
+.cora-bridge.compact .cb-t { grid-column: 2; grid-row: 1; align-items: stretch; gap: 4px; min-width: 0; text-align: left; }
+.cora-bridge.compact .cb-name { display: flex; gap: 0; min-width: 0; }
+.cora-bridge.compact .cb-name b { flex: none; margin-right: 8px; font-size: var(--fs-label); letter-spacing: 0; color: var(--ink); text-shadow: none; }
+.cora-bridge.compact .cb-name .ce-st { flex: 1; min-width: 0; font: 500 var(--fs-label) var(--ui); text-align: left; }
+.cora-bridge.compact .cb-name > .ce-wave, .cora-bridge.compact .cb-name > .cb-badge { position: static; transform: none; margin-left: 6px; }
+.cora-bridge.compact .cb-name > .ce-wave:not(.on) { display: none; }
+.cora-bridge.compact .cb-wake { flex: none; width: 22px; height: 22px; margin-left: 2px; }
+.cora-bridge.compact .cb-words, .cora-bridge.compact.orb-mode .cb-words { height: calc(2 * var(--fs-label) * 1.45); padding: 0; justify-content: flex-start; align-items: flex-start; text-align: left; }
+.cora-bridge.compact .cb-words::before { display: none; }
+.cora-bridge.compact .cb-words > span { -webkit-line-clamp: 2; font: 400 var(--fs-label)/1.45 var(--ui); color: var(--ink2); text-align: left; text-shadow: none; }
+.cora-bridge.compact .cb-words.empty > span { color: var(--ink4); }
+.cora-bridge.compact .cb-acts, .cora-bridge.compact.orb-mode .cb-acts { display: flex; grid-column: 1 / -1; }
+.cora-bridge.compact .cb-chip.cb-grow { flex: none; width: 28px; padding: 0; color: var(--ink3); }
+.cora-bridge.compact .cb-nudge { grid-column: 1 / -1; margin-top: 0; }
+/* the full card's way back to compact: in its corner, shown as you come near (or by the keyboard, or always on touch) */
+.cora-bridge .cb-shrink { z-index: 2; opacity: 0; transition: opacity var(--dur-2); }
+.cora-bridge:hover .cb-shrink, .cora-bridge .cb-shrink:focus-visible { opacity: 1; }
+/* (the corner's selector is doubled to outrank the rule above that lets clicks through it until the card is hovered) */
+@media (hover: none) { .cora-bridge .cb-shrink, .cora-bridge.cora-bridge.orb-mode.orb-mode .cb-corner.cb-corner { opacity: 1; pointer-events: auto; } }
+/* compact: your sessions as one bar, a segment each (red needs you, green at work, grey idle; the one you are in is
+   ringed), with how many of each beside it. It reads the same with three sessions or forty */
+.cora-bridge.compact .cb-fleet { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-width: 0; height: 20px; }
+.cb-fleet .cf-bar { flex: 1 1 0; display: flex; align-items: center; gap: 2px; min-width: 40px; height: 20px; }
+.cb-fleet.many .cf-bar { gap: 1px; }
+.cb-fleet .cf-seg { position: relative; flex: 1 1 0; min-width: 2px; max-width: 22px; height: 8px; padding: 0; border: 0; border-radius: 2px; background: var(--ink4); opacity: .45; cursor: pointer; transition: height var(--dur-1), opacity var(--dur-1); }
+.cb-fleet .cf-seg::before { content: ''; position: absolute; inset: -6px 0; }
+.cb-fleet .cf-seg.w { background: var(--work); opacity: .9; }
+.cb-fleet .cf-seg.n { background: var(--need); opacity: 1; animation: cf-need 1.6s ease-in-out infinite; }
+.cb-fleet .cf-seg:hover, .cb-fleet .cf-seg:focus-visible { height: 14px; opacity: 1; outline: none; }
+.cb-fleet .cf-seg.here { box-shadow: 0 0 0 1px var(--nav), 0 0 0 2px var(--ink2); opacity: 1; }
+@keyframes cf-need { 50% { opacity: .45; } }
+.cb-fleet .cf-n { flex: none; display: inline-flex; align-items: baseline; gap: 4px; height: 20px; padding: 0; border: 0; background: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); cursor: pointer; white-space: nowrap; }
+.cb-fleet .cf-n b { font: 500 var(--fs-label) var(--ui); font-variant-numeric: tabular-nums; color: var(--ink2); }
+.cb-fleet .cf-n.n, .cb-fleet .cf-n.n b { color: var(--need); }
+.cb-fleet .cf-n.w b { color: var(--work); }
+.cb-fleet .cf-n:hover, .cb-fleet .cf-n:hover b { color: var(--ink); }
+.cb-fleet .cf-n.n:hover, .cb-fleet .cf-n.n:hover b { color: var(--need); text-decoration: underline; }
+@container (max-width: 250px) { .cb-fleet .cf-n.i span, .cb-fleet .cf-n.w span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cb-fleet .cf-seg.n { animation: none; } }
+/* a narrow nav: the state is worth more than the wordmark beside its own orb */
+.cora-bridge.compact { container-type: inline-size; }
+@container (max-width: 250px) { .cora-bridge.compact .cb-name b { display: none; } }

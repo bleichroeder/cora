@@ -1,0 +1,37 @@
+/* ---------- the kubeconfig box, and the network control in the rail's foot ---------- */
+.kube-dlg { width: min(620px, calc(100vw - 32px)); padding: 0; gap: 0; }
+.kube-dlg .dlg-b { gap: 12px; }
+.kube-ask { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: var(--r-3); background: color-mix(in srgb, var(--cora) 7%, var(--raise)); color: var(--ink2); font: 400 var(--fs-ui)/18px var(--ui); }
+.kube-ask b { color: var(--ink); font-weight: 600; }
+.kube-ask > span { color: var(--ink3); font: 400 var(--fs-label)/17px var(--ui); overflow-wrap: anywhere; }
+.kube-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.kube-f { flex: none; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kube-f > span { color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.kube-f select, .kube-f input, .kube-f textarea { box-sizing: border-box; width: 100%; border: 0; border-radius: var(--r-2); outline: none; background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink); font: 400 var(--fs-ui) var(--ui); }
+.kube-f select, .kube-f input { height: 34px; padding: 0 10px; }
+.kube-f textarea { height: min(34vh, 260px); min-height: 120px; padding: 10px; resize: vertical; font: 400 var(--fs-label)/17px var(--code); white-space: pre; overflow: auto; }
+.kube-f :is(select, input, textarea):focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 45%, transparent); }
+.kube-f textarea::placeholder, .kube-f input::placeholder { color: var(--ink4); font-family: var(--ui); }
+.kube-note { flex: none; margin: 0; color: var(--ink4); font: 400 var(--fs-label)/17px var(--ui); overflow-wrap: anywhere; }
+@media (max-width: 560px) { .kube-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* the network control: an icon with the rail's others; the connected VPN's name beside it */
+.rf-ib.rf-net { position: relative; display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 32px; max-width: 150px; gap: 6px; padding: 0 8px; }
+.rf-ib.rf-net > svg { flex: none; }
+.rf-ib.rf-net.on { background: var(--raise); color: var(--ink); }
+.rf-net-n { overflow: hidden; color: var(--ink2); font: 500 var(--fs-label) var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.rf-ib.rf-net .rf-pip.ok { background: var(--work); }
+.rf-ib.rf-net .rf-pip.run { background: var(--run); }
+.rf-ib.rf-net .rf-pip.ask { background: var(--cora); }
+
+/* the network menu's clusters */
+.net-c { cursor: pointer; }
+.net-c .dl-glyph { width: 8px; height: 8px; }
+.net-c .net-st { margin-left: auto; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; }
+.net-c .net-st.bad { color: var(--need-hi); }
+.net-c .net-st.ok { color: var(--work); }
+.kube-askrow { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; padding: 10px; border-radius: var(--r-3); background: color-mix(in srgb, var(--cora) 7%, var(--nav)); }
+
+/* Settings › Environments: a cluster's sign-in, said in its hint */
+.env-exp { color: var(--need-hi); }
+.env-kube { height: 26px; padding: 0 9px; }

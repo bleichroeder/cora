@@ -1,0 +1,413 @@
+/* ---------- the right panel: tabs and the transcript, in Cora's design language ---------- */
+.rightcol { background: var(--nav); grid-template-columns: minmax(0, 1fr); }
+/* tabs: text with an underline, counts in mono */
+.rtabs { gap: 18px; padding: 0 14px; background: var(--nav); border-bottom-color: var(--hair2); }
+.rtab { position: relative; height: 40px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink3); font: 500 var(--fs-ui) var(--ui); gap: 6px; }
+.rtab:hover { color: var(--ink2); }
+.rtab.on { top: 0; border: 0; background: none; color: var(--ink); }
+.rtab.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--cora); }
+.rt-n { color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+
+.journal { background: var(--nav); }
+/* who's talking: quiet filters, a live dot; search as an icon */
+.jhead { padding: 8px 12px; border-bottom-color: var(--hair); }
+.journal .chips { flex-wrap: nowrap; align-items: center; gap: 4px; max-height: none; overflow: hidden; }
+/* the chips scroll on their own (wheel: sideways), so search on the right is always in view */
+.journal .chips-scroll { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent); }
+.journal .chips-scroll::-webkit-scrollbar { display: none; }
+.journal .chip { flex: none; height: 24px; padding: 0 9px; gap: 6px; border: 0; border-radius: var(--r-1); background: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; }
+.journal .chip:hover { color: var(--ink2); background: var(--raise); }
+.journal .chip.on { color: var(--ink); background: var(--raise); }
+.journal .chip.done { opacity: .55; }
+.journal .chip i { width: 7px; height: 7px; }
+.journal .chip .cl { width: 6px; height: 6px; border-radius: 50%; background: var(--work); }
+.jfind, .jx { flex: none; display: grid; place-items: center; width: 26px; height: 24px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink3); cursor: pointer; }
+/* no bar (nobody but main, no search going): the search button alone, over the transcript's top right corner */
+.journal .jfind.jfloat { position: absolute; top: 8px; right: 14px; z-index: 3; background: color-mix(in srgb, var(--panel2) 80%, transparent); color: var(--ink4); }
+/* the session's tabs on the card's centre line (its orb, its name, its state are all on it) */
+.rightcol .rtabs { justify-content: center; }
+.jfind:hover, .jx:hover { background: var(--raise); color: var(--ink); }
+.jsearch { display: flex; align-items: center; gap: 8px; height: 24px; color: var(--ink3); }
+.jsearch input { flex: 1; min-width: 0; height: 24px; padding: 0; border: 0; outline: none; background: none; color: var(--ink); font: 400 var(--fs-ui) var(--ui); }
+/* tasks: one line that opens */
+.tasks { background: var(--nav); border-bottom-color: var(--hair); }
+.tasks-h { height: 34px; padding: 0 14px; gap: 10px; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.tasks-h:hover { color: var(--ink2); }
+.tk-n { color: var(--ink3); }
+.tk-bar { width: 60px; height: 3px; background: var(--raise2); }
+.tk-bar > span { background: var(--think); }
+.tk-cur { color: var(--ink2); font: 400 var(--fs-label) var(--ui); }
+.task-list { padding: 0 14px 10px; }
+.tk-item { font: 400 var(--fs-ui)/1.5 var(--ui); color: var(--ink2); }
+.tk-item.in_progress { color: var(--ink); }
+.tk-item.in_progress .tk-i { color: var(--think); }
+.tk-item.completed { color: var(--ink4); text-decoration-color: var(--ink4); }
+.tk-item.completed .tk-i { color: var(--work); }
+
+/* the feed */
+.journal .feed { padding: 6px 16px 44px; }
+.journal .step { border-left: 0; padding: 0; margin: 0 0 6px; }
+.journal .step.sub { margin: 6px 0 8px 4px; padding: 2px 0 2px 12px; border-left: 2px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.journal .feed.single .step.sub { margin-left: 0; padding-left: 0; border-left: 0; }
+/* your prompt: a quiet surface, labelled */
+.journal .prompt { margin: 12px 0 4px; padding: 10px 12px; max-height: 240px; border: 0; border-radius: var(--r-3); background: var(--raise); color: var(--ink); font: 400 var(--fs-ui)/1.55 var(--ui); }
+/* a command you ran yourself (! in Claude Code): the command, then its output's first lines */
+.journal .ran { margin: 12px 0 4px; padding: 8px 12px 9px; border-radius: var(--r-3); background: var(--raise); }
+.journal .ran-h { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.journal .ran-h .pl { flex: none; margin: 0; }
+.journal .ran-h .out { flex: 1; min-width: 0; overflow: hidden; color: var(--ink4); font: 400 var(--fs-meta) var(--code); text-overflow: ellipsis; white-space: nowrap; }
+.journal .ran.live .ran-h .out { color: var(--run); }
+.journal .ran.fail .ran-h .out { color: var(--need); }
+.journal .ran-h .row-acts { opacity: 1; }
+.journal .ran pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.journal .ran-cmd { margin-top: 5px !important; color: var(--ink); font: 500 var(--fs-label)/1.5 var(--code); }
+.journal .ran-cmd .ps { color: var(--ink4); user-select: none; }
+.journal .ran-said { margin-top: 4px !important; max-height: 220px; overflow-y: auto; color: var(--ink3); font: 400 var(--fs-meta)/1.5 var(--ui); }
+.journal .ran-o { max-height: 320px; overflow: auto; margin-top: 6px !important; padding-top: 6px; border-top: 1px solid var(--hair); color: var(--ink3); font: 400 var(--fs-meta)/1.55 var(--code); }
+.journal .ran.fail .ran-o { color: color-mix(in srgb, var(--need) 70%, var(--ink3)); }
+.journal .ran-more { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); cursor: pointer; }
+.journal .ran-more:hover { color: var(--ink); }
+.journal .ran-now { flex: none; margin: 0 12px 8px; }
+.journal .ran-now .spin { flex: none; margin: 0; border-color: var(--run); border-right-color: transparent; }
+.journal .task { margin: 4px 0; padding: 8px 10px; border-radius: var(--r-2); background: color-mix(in srgb, var(--c) 6%, var(--nav)); color: var(--ink2); font: 400 var(--fs-ui)/1.5 var(--ui); }
+.journal .pl { display: block; margin-bottom: 3px; font: 500 var(--fs-label) var(--ui); color: var(--ink4); }
+/* a step's head: who, a hairline, when */
+.journal .sh { justify-content: flex-start; gap: 8px; margin: 14px 0 6px; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.journal .sh > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.journal .sh-who { color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.journal .sh .contd { color: var(--ink4); letter-spacing: .04em; text-transform: none; font-weight: 500; }
+.sh-rule { flex: 1; min-width: 12px; height: 1px; background: var(--hair); }
+.journal .ts { color: var(--ink4); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+.journal .step.cont { margin-top: 0; }
+/* what Claude said: the thing you read */
+.journal .say { margin: 0 0 6px; color: var(--ink); font: 400 var(--fs-read)/1.62 var(--ui); }
+.journal .say .md p { margin: 0 0 9px; }
+.journal .say code { padding: 1px 5px; border-radius: var(--r-1); background: var(--raise2); color: var(--ink); font: 500 var(--fs-label) var(--code); }
+/* what it did: quiet one-line rows */
+.journal .body { gap: 0; margin: 4px 0 2px; }
+.journal .tool .tl { display: grid; grid-template-columns: 16px auto minmax(0, 1fr) auto auto auto auto; align-items: center; column-gap: 8px; height: 26px; padding: 0 6px; margin: 0 -6px; border-radius: var(--r-1); color: var(--ink3); font: 400 var(--fs-meta) var(--code); line-height: 26px; }
+.journal .tool .tl:hover { background: var(--raise); color: var(--ink2); }
+.journal .tool .ti { display: grid; place-items: center; opacity: .8; }
+.journal .tool b { color: var(--ink2); font-weight: 500; }
+.journal .tool .in { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink3); }
+.journal .tool .out { color: var(--ink4); white-space: nowrap; }
+.journal .tool.live b { color: var(--ink); }
+.journal .tool.live .out { color: var(--run); }
+.journal .tool.fail b, .journal .tool.fail .out { color: var(--need); }
+.journal .tool .spin { margin: 0; border-color: var(--run); border-right-color: transparent; }
+.journal .tool .diffbtn { height: 18px; padding: 0 6px; border: 0; border-radius: var(--r-1); color: var(--ink3); font: 500 var(--fs-meta) var(--ui); background: var(--raise2); }
+.journal .tool .diffbtn:hover { color: var(--ink); }
+.journal .pv { margin: 2px 0 8px 22px; border: 0; border-radius: var(--r-2); background: var(--raise); }
+.journal .pv pre { color: var(--ink2); font: 400 var(--fs-meta)/1.55 var(--code); }
+.journal .pv-h { color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.journal .think { display: flex; align-items: center; gap: 6px; height: 22px; color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+.journal .think::before { content: ''; width: 16px; height: 1px; background: var(--hair2); }
+/* a subagent started, its report, an explain */
+.journal .spawn { margin: 4px 0; padding: 8px 10px; border: 0; border-radius: var(--r-2); background: var(--raise); color: var(--ink3); font: 500 var(--fs-meta)/1.6 var(--ui); }
+.journal .spawn:hover { box-shadow: inset 0 0 0 1px var(--hair2); }
+.journal .spawn b { color: var(--ink); font: 500 var(--fs-label) var(--ui); }
+.journal .spawn .ss { color: var(--run); }
+.journal .spawn.done .ss { color: var(--work); }
+.journal .spawn .go { color: var(--ink3); }
+/* a background agent's work after main's turn ended, folded into one row (lib/steps) */
+.journal .step.fold { margin: 4px 0 6px 4px; }
+.journal .fold-h { display: flex; align-items: center; gap: 7px; width: 100%; min-width: 0; overflow: hidden; padding: 4px 0; border: 0; background: none; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); text-align: left; cursor: pointer; }
+.journal .fold-h > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+.journal .fold-h b { flex: none; color: var(--ink2); font: 500 var(--fs-label) var(--ui); }
+.journal .fold-h svg { flex: none; }
+.journal .fold-h .fold-s { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.journal .fold-h .fold-last { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink3); }
+.journal .fold-h .ts { flex: none; margin-left: auto; }
+.journal .fold-h:hover b { color: var(--ink); }
+.journal .fold-body { padding: 2px 0 4px; }
+.journal .fold-tab { padding: 2px 0 6px; border: 0; background: none; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); cursor: pointer; }
+.journal .fold-tab:hover { color: var(--ink2); }
+.journal .report { margin-top: 6px; padding: 10px 12px; border: 0; border-radius: var(--r-3); background: color-mix(in srgb, var(--work) 5%, var(--raise)); color: var(--ink); font: 400 var(--fs-ui)/1.55 var(--ui); }
+.journal .explain-card { margin: 8px 0; padding: 10px 12px; border: 0; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); }
+.journal .explain-card:hover, .journal .explain-card.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink3) 26%, transparent); }
+.journal .pc-h { gap: 8px; color: var(--ink2); font: 500 var(--fs-label) var(--ui); }
+.journal .pc-h b { color: var(--ink); font: 600 var(--fs-ui) var(--ui); }
+.journal .pc-h .fmt { color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+.journal .pc-h .go { color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.journal .pc-p { margin: 4px 0 0; color: var(--ink3); font: 400 var(--fs-label)/1.45 var(--ui); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.journal .said { color: var(--ink3); font: italic var(--fs-ui)/1.6 var(--ui); }
+/* dividers: turn finished, compacted, interrupted */
+.journal .divider { gap: 8px; margin: 12px 0 2px; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+.journal .divider::after { content: ''; flex: 1; height: 1px; background: var(--hair); order: 2; }
+.journal .divider > :last-child:not(svg) { order: 3; }
+.journal .divider.interrupted { color: var(--need); }
+.journal .more { border: 0; border-radius: var(--r-pill); background: var(--raise2); box-shadow: 0 6px 18px rgba(0, 0, 0, .5); color: var(--ink); font: 500 var(--fs-meta) var(--ui); }
+.journal .spk { border-color: var(--hair2); color: var(--ink4); }
+
+/* ---------- Explains: the nav's rows, grouped by day ---------- */
+.explains { background: var(--nav); }
+.ex-scope { align-items: center; gap: 4px; height: 40px; padding: 0 12px; border-bottom-color: var(--hair); }
+.ex-scope .chip { height: 24px; padding: 0 9px; border: 0; border-radius: var(--r-1); background: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.ex-scope .chip:hover { color: var(--ink2); background: var(--raise); }
+.ex-scope .chip.on { color: var(--ink); background: var(--raise); }
+.ex-list { padding: 4px 8px 20px; }
+.ex-gh { display: flex; align-items: center; gap: 8px; height: 30px; margin-top: 6px; padding: 0 6px; font: 500 var(--fs-label) var(--ui); color: var(--ink4); }
+.ex-n { color: var(--ink3); letter-spacing: .04em; }
+.ex-rule { flex: 1; height: 1px; background: var(--hair); }
+.ex-row { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; column-gap: 10px; height: 46px; padding: 0 8px 0 6px; border: 0; border-radius: var(--r-2); color: inherit; }
+.ex-row:hover { background: color-mix(in srgb, var(--ink3) 5%, transparent); border-color: transparent; }
+.ex-row.on { background: var(--raise); border-color: transparent; }
+.ex-row.on::before { content: ''; position: absolute; left: 0; top: 13px; bottom: 13px; width: 2px; border-radius: 0 2px 2px 0; background: var(--ink2); }
+.ex-tile { --k: #c084fc; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-2); background: color-mix(in srgb, var(--k) 14%, var(--nav)); color: color-mix(in srgb, var(--k) 85%, white); }
+.ex-row.html .ex-tile { --k: var(--run); }
+.ex-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.ex-t { color: var(--ink); font: 500 var(--fs-ui)/17px var(--ui); }
+.ex-l2 { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--ink4); font: 400 var(--fs-meta)/14px var(--ui); white-space: nowrap; overflow: hidden; }
+.ex-s { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink3); }
+.ex-s i { flex: none; width: 6px; height: 6px; border-radius: 50%; }
+/* a debrief being written: the session's colour breathing on its tile, what it's doing now, and the time it's taken */
+.db-writing { background: color-mix(in srgb, var(--k) 6%, transparent); }
+.db-writing:not(.missed) .db-tile { animation: db-breathe 1.8s ease-in-out infinite; }
+@keyframes db-breathe { 50% { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 70%, transparent), 0 0 12px color-mix(in srgb, var(--k) 40%, transparent); } }
+.db-writing .db-main { cursor: default; }
+.db-now { overflow: hidden; text-overflow: ellipsis; min-width: 0; color: var(--ink3); }
+.db-took { flex: none; color: var(--ink4); font-variant-numeric: tabular-nums; }
+.db-writing.missed { --k: var(--think); }
+@media (prefers-reduced-motion: reduce) { .db-writing .db-tile { animation: none; } }
+/* what a debrief covers of the work's changes (a gap in the think colour, its files on hover) */
+.db-cov { margin-left: 8px; color: var(--ink4); }
+.db-cov.gap { color: var(--think); }
+/* a turn a debrief covers: its tag on the turn's header */
+.ch-db { display: inline-flex; align-items: center; gap: 4px; height: 18px; margin-right: 8px; padding: 0 7px; border: 0; border-radius: var(--r-1); background: color-mix(in srgb, var(--cora) 12%, transparent); color: var(--cora-hi); font: 500 var(--fs-meta) var(--ui); letter-spacing: .06em; cursor: pointer; }
+.ch-db:hover { background: color-mix(in srgb, var(--cora) 20%, transparent); }
+/* a new debrief waiting in Changes: a dot on its tab */
+.rt-new { display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: var(--cora); vertical-align: 1px; }
+/* the Debrief button: Quick or Teach me, then "asked" (the card's foot shows the choice at once) */
+.db-ask { display: inline-flex; align-items: center; gap: 4px; }
+.db-ask button { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-1); background: none; color: var(--ink2); font: 500 var(--fs-label) var(--ui); }
+.db-ask button:hover:not(:disabled) { color: var(--ink); background: var(--raise); }
+.db-ask button:disabled { opacity: .45; }
+.db-ask i { color: var(--ink4); font-style: normal; }
+.db-said { color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.ch-h .db-ask { margin-right: 4px; }
+.scard .db-ask button { height: auto; padding: 0; color: var(--ink2); font: 500 var(--fs-label) var(--ui); }
+.scard .db-ask button:hover { color: var(--sc, var(--cora)); background: none; }
+.scard .db-said { font: 500 var(--fs-label) var(--ui); }
+/* a session's debriefs, at the top of its Changes: play one in the IDE panel (its controls here too), or export it */
+.db-list { margin-bottom: 4px; }
+.ch-debriefs:has(.db-list) { padding: 2px 8px 0; }
+.db-row { position: relative; display: flex; align-items: center; gap: 4px; border-radius: var(--r-2); }
+.db-row:hover { background: color-mix(in srgb, var(--ink3) 5%, transparent); }
+.db-row.on { background: var(--raise); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 40%, var(--hair2)); }
+.db-main { flex: 1; min-width: 0; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; column-gap: 10px; height: 46px; padding: 0 4px 0 6px; border: 0; background: none; color: inherit; text-align: left; }
+.db-main:hover { background: none; }
+.db-tile { --k: var(--think); }
+.db-tile.teach { --k: var(--work); }
+.db-ctl { display: inline-flex; align-items: center; gap: 1px; padding-right: 6px; }
+.db-ctl button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink3); }
+.db-ctl button:hover { color: var(--ink); background: var(--raise2, color-mix(in srgb, var(--ink3) 10%, transparent)); }
+.db-ctl button.lit { color: var(--cora); }
+.db-ctl.quiet { opacity: 0; transition: opacity var(--dur-1); }
+.db-row:hover .db-ctl.quiet, .db-ctl.quiet:focus-within { opacity: 1; }
+.explains .empty { color: var(--ink4); font: 400 var(--fs-ui)/1.5 var(--ui); }
+
+/* ---------- Changes: a summary line, turns as their prompt on a hairline, files as quiet rows ---------- */
+.changes { background: var(--nav); }
+.ch-h { height: 40px; padding: 0 12px; border-bottom-color: var(--hair); background: var(--nav); color: var(--ink2); font: 500 var(--fs-meta) var(--ui); }
+.ch-sum { display: inline-flex; align-items: center; gap: 6px; }
+.changes .dbar { display: none; }
+.changes .dcount { display: inline-flex; gap: 6px; font: 500 var(--fs-meta) var(--ui); }
+.changes .dcount .plus { color: var(--work); }
+.changes .dcount .minus { color: var(--need); }
+.ch-empty { color: var(--ink4); font: 400 var(--fs-ui)/1.5 var(--ui); }
+.ch-turn { margin-top: 10px; padding: 0 8px 2px; border-bottom: 0; }
+.ch-th { align-items: center; gap: 8px; height: 26px; padding: 0 6px; }
+.ch-th .p { flex: 0 1 auto; color: var(--ink2); font: 400 var(--fs-ui) var(--ui); }
+.ch-rule { flex: 1 1 12px; min-width: 12px; height: 1px; background: var(--hair2); }
+.ch-th .t { flex: none; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+.ch-th .live { color: var(--work); }
+.ch-f { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px 0 10px; border: 0; border-radius: var(--r-2); color: inherit; }
+.ch-f:hover { background: color-mix(in srgb, var(--ink3) 5%, transparent); }
+.ch-f.sel { background: var(--raise); border: 0; }
+.ch-f .fn { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; overflow: hidden; white-space: nowrap; }
+.ch-f .nm { flex: none; color: var(--ink); font: 500 var(--fs-ui) var(--ui); }
+.ch-f .dir { flex: 1; min-width: 0; color: var(--ink4); font: 400 var(--fs-meta) var(--code); }
+.changes .dsrc { padding: 0; border: 0; border-radius: 0; color: var(--ink3); font: 500 var(--fs-meta) var(--code); }
+.changes .dsrc.new { color: var(--work); }
+.changes .dsrc.git { color: var(--think); }
+.ch-git { padding: 6px 8px 12px; }
+.ch-gh { gap: 8px; height: 30px; padding: 0 6px; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.ch-gh:hover { color: var(--ink3); }
+.ch-chev { flex: none; transition: transform var(--dur-1); }
+.ch-chev.closed { transform: rotate(-90deg); }
+.ch-n { color: var(--ink3); letter-spacing: .04em; }
+.gst { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: var(--r-1); --k: var(--ink3); background: color-mix(in srgb, var(--k) 14%, transparent); color: var(--k); font: 500 var(--fs-meta) var(--code); }
+.gst.s-m { --k: var(--think); color: var(--k); }
+.gst.s-a { --k: var(--work); color: var(--k); }
+.gst.s-u { --k: var(--run); color: var(--k); }
+.gst.s-d { --k: var(--need); color: var(--k); }
+
+/* ---------- what's happening now, the terminal's bar, the composer ---------- */
+.activity { min-width: 0; overflow: hidden; gap: 0; padding: 6px 14px; border-top-color: var(--hair2); background: var(--nav); }
+.act-row { min-width: 0; display: grid; grid-template-columns: 7px minmax(0, 108px) 14px minmax(0, 1fr) auto 22px; align-items: center; column-gap: 8px; height: 22px; color: var(--ink3); font: 400 var(--fs-meta)/22px var(--ui); }
+.act-dot.live { animation: act-ping 1.8s ease-out infinite; }
+@keyframes act-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent); } 100% { box-shadow: 0 0 0 6px transparent; } }
+.act-row .act-n { color: var(--ink2); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act-row .act-i { color: var(--ink4); }
+.act-row .act-glyph { color: var(--think); }
+.act-row .act-t { color: var(--ink3); }
+.act-row .act-time { color: var(--ink4); }
+.act-row.wait, .act-row.wait .act-t { color: var(--need); }
+.act-row.wait .act-n { color: var(--need-hi); }
+.act-row.wait .act-i { color: var(--need); }
+.act-row.idle .act-t { color: var(--ink4); }
+.act-more { height: 20px; padding-left: 15px; color: var(--ink4); font: 500 var(--fs-meta)/20px var(--ui); }
+
+.term-pane { background: var(--nav); }
+.term-h { gap: 4px; height: 36px; padding: 0 8px 0 10px; border-top: 1px solid var(--hair2); border-bottom-color: var(--hair); background: var(--nav); font: 500 var(--fs-meta) var(--ui); }
+.term-pane.collapsed .term-h { border-bottom: 0; }
+.term-tabs { gap: 4px; margin-left: 0; }
+.term-tab { height: 26px; padding: 0 9px; gap: 6px; border: 0; border-radius: var(--r-1); color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.term-tab:hover { color: var(--ink2); background: var(--raise); }
+.term-tab.on { color: var(--ink); background: var(--raise); border: 0; }
+.term-tab .tt-t { font-weight: 500; }
+.term-tab .tt-x:hover { color: var(--need); background: var(--raise2); }
+.term-h .icon-btn { width: 26px; height: 26px; border-radius: var(--r-1); color: var(--ink3); }
+.term-h .icon-btn:hover { background: var(--raise); color: var(--ink); }
+.term-st { margin-left: 4px; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+.term-st.ask { color: var(--need); }
+.term-mode { gap: 2px; padding: 2px; border: 0; border-radius: var(--r-2); background: var(--raise); }
+.term-mode button { height: 22px; padding: 0 8px; border-radius: var(--r-1); color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.term-mode button:hover { color: var(--ink2); }
+.term-mode button.on { color: var(--ink); background: var(--raise2); }
+.term-confirm { border-bottom-color: var(--hair); font: 500 var(--fs-meta) var(--ui); }
+.term-window { margin: 0 10px 10px; border-radius: var(--r-3); background: var(--bg); box-shadow: inset 0 0 0 1px var(--hair2); }
+.term-window.compact { margin-bottom: 6px; }
+/* not hosted here: a panel with the two ways in */
+.ext-panel { margin: 0 10px 10px; padding: 12px 14px; gap: 6px; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); font: 400 var(--fs-ui)/1.5 var(--ui); }
+.ext-h { gap: 8px; color: var(--ink3); }
+.ext-h b { color: var(--ink); font: 600 var(--fs-ui) var(--ui); }
+.ext-panel .dim { color: var(--ink3); }
+.ext-actions { gap: 6px; margin-top: 4px; }
+.ext-panel .btn { height: 30px; padding: 0 12px; border: 0; border-radius: var(--r-2); background: var(--raise2); box-shadow: inset 0 0 0 1px var(--hair2); color: var(--ink); font: 500 var(--fs-ui) var(--ui); }
+.ext-panel .btn.ghost { background: var(--raise2); }
+
+/* the composer: one raised surface, send as the one bright button */
+.composer { padding: 0 10px 10px; border-top: 0; background: var(--nav); }
+.composer .cmp-row { gap: 6px; padding: 8px 8px 8px 12px; border: 0; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2); transition: box-shadow var(--dur-1); }
+.composer.cmp-on .cmp-row { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--run) 55%, var(--hair2)), 0 0 0 3px color-mix(in srgb, var(--run) 10%, transparent); }
+.composer.cmp-drag { background: var(--nav); box-shadow: none; }
+.composer.cmp-drag .cmp-row { box-shadow: inset 0 0 0 1px var(--run), 0 0 0 3px color-mix(in srgb, var(--run) 15%, transparent); }
+.composer .cmp-row textarea { color: var(--ink); font: 400 var(--fs-read)/1.5 var(--ui); }
+.composer .cmp-row textarea::placeholder { color: var(--ink4); }
+.composer .cmp-btn { width: 30px; height: 30px; border-radius: var(--r-2); color: var(--ink3); }
+.composer .cmp-btn:hover { background: var(--raise2); color: var(--ink); }
+.composer .cmp-btn.on { color: #c4b5fd; background: color-mix(in srgb, #a78bfa 18%, transparent); }
+.composer .cmp-send { background: var(--ink); color: var(--nav); }
+.composer .cmp-send:hover { background: #fff; color: var(--nav); }
+.composer .cmp-send:disabled { background: var(--raise2); color: var(--ink4); }
+.composer .cmp-chips { margin-bottom: 6px; gap: 6px; }
+.composer .cmp-chip { height: 24px; border: 0; border-radius: var(--r-1); background: var(--raise2); color: var(--ink2); font: 500 var(--fs-meta) var(--ui); }
+.composer .cmp-hint, .composer .cmp-err { margin: 6px 2px 0; font: 400 var(--fs-meta) var(--ui); color: var(--ink4); }
+.composer .cmp-err { color: var(--need-hi); }
+
+/* + opens your default shell; ⌄ beside it picks another kind (a menu like Windows Terminal's) */
+.tt-new { position: relative; display: inline-flex; align-items: center; }
+.tt-new .tt-kinds { width: 18px; margin-left: -4px; color: var(--ink4); }
+.tt-new .tt-kinds:hover { color: var(--ink2); }
+.tt-menu { position: fixed; z-index: 50; display: flex; flex-direction: column; min-width: 200px; padding: 4px; border-radius: var(--r-3); background: var(--raise); box-shadow: inset 0 0 0 1px var(--hair2), 0 14px 34px rgba(0, 0, 0, .6); }
+.tt-menu button { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 8px; border: 0; border-radius: var(--r-1); background: none; color: var(--ink2); font: 500 var(--fs-label) var(--ui); text-align: left; cursor: pointer; white-space: nowrap; }
+.tt-menu button:hover { background: var(--raise2); color: var(--ink); }
+.tt-menu-n { flex: 1; }
+.tt-menu-d { color: var(--ink4); font: 500 var(--fs-meta) var(--ui); }
+.tt-menu-note { padding: 6px 8px; color: var(--ink4); font: 400 var(--fs-label) var(--ui); }
+
+/* the activity bar's speaker (its first row's right end): replies read as they come (on), or only when you click */
+.act-side { display: grid; place-items: center; }
+.act-read { display: grid; place-items: center; width: 22px; height: 20px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink4); cursor: pointer; }
+.act-read:hover { background: var(--raise); color: var(--ink2); }
+.act-read.on { color: var(--cora); }
+
+/* a live explain whose session is working: a pulsing dot by its title */
+.ex-live { display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-radius: 50%; vertical-align: 2px; background: var(--cora); animation: ex-live 1.6s ease-in-out infinite; }
+@keyframes ex-live { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--cora) 55%, transparent); } 50% { opacity: .55; box-shadow: 0 0 0 4px transparent; } }
+
+/* messages you sent while Claude works, not taken yet: pinned under the transcript */
+.journal .queued { flex: none; display: flex; flex-direction: column; gap: 6px; margin: 0 12px 8px; padding: 9px 11px; border-radius: var(--r-3); background: color-mix(in srgb, var(--think) 6%, var(--raise)); }
+.journal .queued .q-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.journal .queued .q-tag { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--think); font: 500 var(--fs-label) var(--ui); }
+.journal .queued .q-t { min-width: 0; overflow: hidden; color: var(--ink); font: 400 var(--fs-ui)/1.45 var(--ui); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.journal .queued .q-note { color: var(--ink4); font: 400 var(--fs-meta) var(--ui); }
+
+/* a Changes row's "in the IDE" (Claude's change as a diff there), as you come near; says so when no IDE panel is open */
+.ch-f .ch-ide { display: inline-grid; place-items: center; flex: none; min-width: 22px; height: 20px; margin-left: 4px; padding: 0 4px; border-radius: var(--r-1); color: var(--ink4); opacity: 0; transition: opacity var(--dur-1); cursor: pointer; }
+.ch-f:hover .ch-ide, .ch-f .ch-ide.miss { opacity: 1; }
+.ch-f .ch-ide:hover { background: var(--raise2); color: var(--ink); }
+.ch-f .ch-ide.miss { color: var(--think); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; }
+
+/* the bottom band, mirroring the session card's: the Claude status line (on the Transcript), the terminal's bar and
+   the composer, as one band; its top edge straight, its corners curving out and up into the column's sides. It starts
+   at the status line when there is one, else at the terminal's bar */
+.rightcol { --band: var(--raise); }
+.rightcol .activity, .rightcol > .term-pane, .rightcol > .composer { background: var(--band); }
+.rightcol .activity, .rightcol > .term-pane { position: relative; border-top: 1px solid var(--hair2); }
+.rightcol .activity::before, .rightcol .activity::after, .rightcol > .term-pane::before, .rightcol > .term-pane::after { content: ''; position: absolute; bottom: 100%; width: 16px; height: 16px; margin-bottom: 1px; pointer-events: none; }
+.rightcol .activity::before, .rightcol > .term-pane::before { left: 0; background: radial-gradient(circle at 100% 0%, transparent 15px, var(--hair2) 15.5px, var(--hair2) 16px, var(--band) 16.5px); }
+.rightcol .activity::after, .rightcol > .term-pane::after { right: 0; background: radial-gradient(circle at 0% 0%, transparent 15px, var(--hair2) 15.5px, var(--hair2) 16px, var(--band) 16.5px); }
+/* the status line opens the band: the terminal's bar carries on from it */
+.rightcol:has(.rc-pane .activity) > .term-pane { border-top: 0; }
+.rightcol:has(.rc-pane .activity) > .term-pane::before, .rightcol:has(.rc-pane .activity) > .term-pane::after { display: none; }
+/* the terminal's divider, inside the band: the band's colour (clear when the band starts at the terminal); your colour
+   as you come to drag it */
+.rightcol > .drag-row { background: transparent; }
+.rightcol:has(.rc-pane .activity) > .drag-row { background: var(--band); }
+.rightcol > .drag-row:hover { background: var(--cora); }
+/* (its corners stick out above it: the status line doesn't clip, its lines do) */
+.rightcol .activity { overflow: visible; }
+.rightcol .activity .act-row { min-width: 0; overflow: hidden; }
+
+/* (round two) the bands' edges: no hairline along them or round their corners: just the band's colour */
+.rightcol .activity, .rightcol > .term-pane { border-top: 0; }
+.rightcol .activity::before, .rightcol > .term-pane::before { margin-bottom: 0; background: radial-gradient(circle at 100% 0%, transparent 15.5px, var(--band) 16px); }
+.rightcol .activity::after, .rightcol > .term-pane::after { margin-bottom: 0; background: radial-gradient(circle at 0% 0%, transparent 15.5px, var(--band) 16px); }
+/* the terminal's bar, part of the band: no strip or lines of its own; its tabs the same quiet caps as the column's
+   (the open one underlined in your colour) */
+.rightcol > .term-pane .term-h { height: 34px; padding: 0 8px 0 14px; border: 0; background: none; }
+.rightcol > .term-pane .term-tabs { gap: 16px; align-self: stretch; align-items: stretch; }
+.rightcol > .term-pane .term-tab { position: relative; height: auto; padding: 0; gap: 6px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--ink4); font: 500 var(--fs-label) var(--ui); }
+.rightcol > .term-pane .term-tab:hover { background: none; color: var(--ink2); }
+.rightcol > .term-pane .term-tab.on { background: none; box-shadow: none; color: var(--ink); }
+.rightcol > .term-pane .term-tab.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; border-radius: 2px; background: var(--cora); }
+.rightcol > .term-pane .term-tab .tt-t { font-weight: 600; }
+
+/* a note the session wrote on its progress (a thinking block with words, as the terminal shows it): quieter than a reply */
+.journal .think-note { margin: 2px 0; padding-left: 10px; border-left: 2px solid var(--hair2); }
+.journal .think-note .say, .journal .think-note p { color: var(--ink3); font-size: var(--fs-ui); }
+
+/* compacting its context: a sweep of Cora's colour runs along the row until it's done */
+.activity .act-row.compacting { position: relative; margin: 0 -8px; padding: 0 8px; border-radius: var(--r-2); color: var(--ink); background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--cora) 22%, transparent) 50%, transparent 100%) -100% 0 / 50% 100% no-repeat, color-mix(in srgb, var(--cora) 8%, transparent); animation: act-compact 1.6s linear infinite; }
+.activity .act-row.compacting .act-i { color: var(--cora); animation: act-squash 1.6s ease-in-out infinite; }
+.activity .act-row.compacting .act-t { color: var(--ink); }
+@keyframes act-compact { to { background-position: 200% 0, 0 0; } }
+@keyframes act-squash { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.25, .7); } 60% { transform: scale(.9, 1.1); } }
+@media (prefers-reduced-motion: reduce) { .activity .act-row.compacting, .activity .act-row.compacting .act-i { animation: none; } }
+.term-h .mini { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.term-h .mini .lucide-loader-circle { animation: cmp-spin 0.9s linear infinite; }
+.term-tab:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: -2px; }
+/* where this session's prompts are written: an icon like the bar's others until it is on, then it says so */
+.term-mode-b { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 26px; height: 26px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; cursor: pointer; }
+.term-mode-b:hover { color: var(--ink); background: var(--raise); }
+.term-mode-b.on { padding: 0 8px; color: var(--ink); background: var(--raise2); box-shadow: inset 0 0 0 1px var(--cora); }
+.term-mode-b:focus-visible { outline: 2px solid var(--accent-ring); outline-offset: 1px; }
+/* (a finger's reach around it, the bar's height as it is) */
+@media (pointer: coarse) { .term-mode-b::after { content: ''; position: absolute; inset: -8px; } }
+/* back to the end: quiet while nothing is new, marked when there is */
+.journal .more { display: inline-flex; align-items: center; gap: 5px; color: var(--ink3); }
+.journal .more.new { color: var(--ink); box-shadow: inset 0 0 0 1px var(--cora), 0 6px 18px rgba(0, 0, 0, .5); }
+.jcount { flex: none; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); white-space: nowrap; }
+.jx:disabled { opacity: .35; cursor: default; }
+.jx:disabled:hover { background: none; color: var(--ink3); }
+/* Uncommitted's heading and its Review on one line; its files each on their own */
+.ch-git { display: flex; flex-wrap: wrap; align-items: center; }
+.ch-git .ch-gh { flex: 1; width: auto; min-width: 0; }
+.ch-git > .ch-f, .ch-git > .ch-empty { flex: 1 1 100%; }
+.ch-git .ch-grev { margin-right: 6px; }
+
+/* the Explains list's filter (a long list: every session's) */
+.ex-scope .ex-q { flex: 1; min-width: 60px; max-width: 220px; height: 24px; margin-left: auto; padding: 0 9px; border: 0; border-radius: var(--r-1); outline: none; background: var(--nav); box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); font: 400 var(--fs-meta) var(--ui); }
+.ex-scope .ex-q:focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cora) 55%, transparent); }

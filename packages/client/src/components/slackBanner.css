@@ -1,0 +1,112 @@
+/* Cora's Slack banner (SlackBanner.tsx): laid out at 480×120; recorded at 420×105 (the zoom below), pixel for pixel into a GIF */
+html.banner-page,
+html.banner-page body,
+html.banner-page #root {
+  background: transparent !important;
+  margin: 0;
+  overflow: hidden;
+}
+.slack-banner {
+  position: relative;
+  box-sizing: border-box;
+  width: 480px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px 0 8px;
+  /* square, a bar in Cora's colour at its left edge: over the message's quote bar, one column */
+  border-left: 4px solid var(--cora);
+  overflow: hidden;
+  /* flat but for the orb's glow: a GIF's 255 colours band a long faint gradient */
+  background: radial-gradient(130px 120px at 58px 50%, color-mix(in srgb, var(--cora) 26%, transparent), transparent 70%), var(--nav);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  color: #eef0f6;
+}
+.slack-banner .sb-orb {
+  flex: none;
+  width: 100px;
+  height: 118px;
+  display: grid;
+  place-items: center;
+}
+.slack-banner .sb-words {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.slack-banner .sb-who {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--fs-ui);
+  color: #9aa0b4;
+}
+.slack-banner .sb-who b {
+  color: var(--cora);
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+.slack-banner .sb-line {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slack-banner .sb-from {
+  font-size: var(--fs-ui);
+  color: #8a90a4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* a session's: its icon as a large faint watermark at the
+   right edge, half off it (Cora's own has nothing there); its words keep clear of it */
+.slack-banner .sb-mark {
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  color: color-mix(in srgb, var(--cora) 34%, transparent);
+  pointer-events: none;
+  line-height: 0;
+}
+.slack-banner.session .sb-words {
+  padding-right: 64px;
+}
+.slack-banner.session .sb-who b {
+  letter-spacing: 0.2em;
+}
+/* the draft card's look at the banner that will go: drawn at its size, scaled to the card */
+.sd-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 1;
+  margin: 6px 0 2px;
+  border-radius: var(--r-2);
+  overflow: hidden;
+}
+.sd-preview .slack-banner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--k, 1));
+}
+
+/* recorded a little smaller than it's laid out (the desktop app captures 420×105): the same banner, at 7/8 */
+html.banner-page .slack-banner {
+  zoom: 0.875;
+}
+
+/* the still orb (no 3D to draw with): its colour, lit from the top left, with a glow */
+.slack-banner .sb-still {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--cora) 35%, white), var(--cora) 52%, color-mix(in srgb, var(--cora) 45%, black));
+  box-shadow: 0 0 22px color-mix(in srgb, var(--cora) 55%, transparent);
+}

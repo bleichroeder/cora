@@ -1,0 +1,137 @@
+/* The Agents panel's run tree (components/board/RunTree.tsx): rows of one height, a detail beside or below. The
+   workflow's pipeline is the Pipeline panel's own (panels.css: lb-ph2, lb-stages, lb-stage, lb-job). */
+
+.live-board .bd-pb:has(> .rt), .live-board .lb-spot-b:has(> .rt) { overflow: hidden; }
+.live-board .rt { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; min-height: 0; }
+.live-board .rt.split { grid-template-rows: minmax(96px, 42%) minmax(0, 1fr); }
+@container (min-width: 620px) { .live-board .rt.split { grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(250px, 40%) minmax(0, 1fr); } }
+.live-board .rt-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; container: rtm / inline-size; }
+.live-board .rt-sum { flex: none; display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 7px 12px 5px; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.live-board .rt-sum .tk { color: var(--ink4); }
+.live-board .rt-tree { flex: 1; min-height: 0; overflow: auto; padding: 0 6px 8px; }
+
+/* a row: fold, state, name, what it is doing, tokens, time. Widths that tick are fixed, so nothing shifts */
+.live-board .rt-row { display: flex; align-items: center; gap: 6px; height: 26px; min-width: 0; padding: 0 6px 0 calc(var(--d) * 14px); border-radius: var(--r-1); color: var(--ink2); font: var(--fs-label) var(--ui); cursor: pointer; user-select: none; }
+.live-board .rt-row:hover { background: var(--raise2); }
+.live-board .rt-row.on { background: var(--raise2); }
+.live-board .rt-row:focus-visible { outline-offset: -2px; }
+.live-board .rt-row .tw { flex: none; display: inline-grid; place-items: center; width: 18px; height: 22px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink4); cursor: pointer; }
+.live-board .rt-row button.tw:hover { color: var(--ink); }
+.live-board .rt-row .bar { flex: none; width: 3px; height: 12px; border-radius: 2px; }
+.live-board .rt-row .wi { flex: none; color: var(--ink3); }
+.live-board .rt-row .nm { flex: 0 1 auto; min-width: 28px; max-width: 55%; overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.live-board .rt-row.fin .nm { color: var(--ink2); font-weight: 500; }
+.live-board .rt-row .k { flex: none; padding: 0 6px; border-radius: var(--r-1); background: var(--raise2); color: var(--ink3); font: 500 var(--fs-meta)/16px var(--ui); }
+.live-board .rt-row:hover .k, .live-board .rt-row.on .k { background: var(--raise); }
+.live-board .rt-row .cnt { flex: none; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); font-variant-numeric: tabular-nums; }
+.live-board .rt-row .now { flex: 1 1 0; min-width: 0; overflow: hidden; color: var(--ink3); font: var(--fs-meta) var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.live-board .rt-row .now b { color: var(--ink2); font-weight: 500; }
+.live-board .rt-row .now .txt { font-family: var(--ui); font-size: var(--fs-label); }
+.live-board .rt-row .now .sum { color: var(--ink4); }
+.live-board .rt-row .mk { flex: none; display: inline-grid; place-items: center; width: 14px; height: 22px; color: var(--ink3); }
+.live-board .rt-row .tok { flex: none; min-width: 5ch; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); font-variant-numeric: tabular-nums; text-align: right; }
+.live-board .rt-row .tok.hi { color: var(--ink); }
+.live-board .rt-row .el { flex: none; width: 7ch; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.live-board .rt-row.ph .nm { color: var(--ink2); font-weight: 600; }
+.live-board .rt-row.ph.none { cursor: default; }
+.live-board .rt-row.ph.none .nm, .live-board .rt-row.ph.none .cnt { color: var(--ink4); }
+
+/* two more status glyphs beside design.css's four: thinking, and not started */
+.live-board .dl-glyph.rt-think { background: radial-gradient(circle, var(--think) 0 2.5px, color-mix(in srgb, var(--think) 24%, transparent) 3px); animation: lb-pulse 1.4s infinite; }
+.live-board .dl-glyph.rt-pend { box-shadow: inset 0 0 0 1.5px var(--hair2); }
+@media (prefers-reduced-motion: reduce) { .live-board .dl-glyph.rt-think { animation: none; } }
+
+/* a workflow's phases on its own row: one mark each, in declared order */
+.live-board .rt-row .pips { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; }
+.live-board .rt-row .pips i { width: 12px; height: 4px; border-radius: 2px; background: var(--hair2); }
+.live-board .rt-row .pips i.done { background: var(--work); }
+.live-board .rt-row .pips i.running { background: var(--run); }
+.live-board .rt-row .pips i.stopped { background: var(--ink4); }
+.live-board .rt-row .pips em { margin-left: 5px; color: var(--ink4); font-style: normal; }
+
+/* by the tree's own width: beside a detail it is narrower than its panel */
+@container rtm (max-width: 380px) {
+  .live-board .rt-row .k, .live-board .rt-row .el, .live-board .rt-row .pips i { display: none; }
+  .live-board .rt-row .pips em { margin-left: 0; }
+}
+@container rtm (max-width: 260px) {
+  .live-board .rt-row .now { visibility: hidden; }
+  .live-board .rt-row .nm { max-width: none; }
+}
+
+/* what is picked: beside the tree when there is room, below it when not */
+.live-board .rt-detail { min-width: 0; min-height: 0; overflow: auto; border-top: 1px solid var(--hair); container: rtd / inline-size; }
+@container (min-width: 620px) { .live-board .rt-detail { border-top: 0; border-left: 1px solid var(--hair); } }
+.live-board .rt-dh { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; min-width: 0; height: 34px; padding: 0 6px 0 12px; border-bottom: 1px solid var(--hair); background: var(--nav); }
+.live-board .rt-dh .bar { flex: none; width: 3px; height: 14px; border-radius: 2px; }
+.live-board .rt-dh .wi { flex: none; color: var(--ink3); }
+.live-board .rt-dh b { min-width: 0; overflow: hidden; color: var(--ink); font: 600 var(--fs-ui) var(--ui); text-overflow: ellipsis; white-space: nowrap; }
+.live-board .rt-dh .st { flex: none; font: 500 var(--fs-meta) var(--ui); }
+.live-board .rt-dh .sp { flex: 1; }
+.live-board .rt-dh .ib { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--r-1); background: none; color: var(--ink4); cursor: pointer; }
+.live-board .rt-dh .ib:hover { background: var(--raise2); color: var(--ink); }
+
+.live-board .rt-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; padding: 10px 12px 8px; font: var(--fs-label) var(--ui); }
+.live-board .rt-meta dt { color: var(--ink4); white-space: nowrap; }
+.live-board .rt-meta dd { min-width: 0; margin: 0; color: var(--ink2); font-family: var(--ui); overflow-wrap: anywhere; }
+.live-board .rt-meta .q { color: var(--ink4); font-family: var(--ui); }
+.live-board .rt-meta dd.wt { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.live-board .rt-meta dd.wt .br { color: var(--ink); }
+.live-board .rt-meta dd.wt .path { min-width: 0; color: var(--ink3); overflow-wrap: anywhere; }
+
+.live-board .rt-use { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 12px; padding: 8px 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.live-board .rt-use .c { display: flex; flex-direction: column; gap: 1px; }
+.live-board .rt-use .c em { color: var(--ink4); font: normal var(--fs-meta) var(--ui); }
+.live-board .rt-use .c b { color: var(--ink2); font: 500 var(--fs-label) var(--ui); font-variant-numeric: tabular-nums; }
+.live-board .rt-use .c.all b { color: var(--ink); }
+.live-board .rt-use .none, .live-board .rt-texts .none { margin: 0; color: var(--ink4); font: var(--fs-label) var(--ui); }
+.live-board .rt-note { padding: 8px 12px 0; color: var(--ink3); font: var(--fs-label) var(--ui); }
+
+/* the brief and the report: side by side when the detail is wide, one above the other when not */
+.live-board .rt-texts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 10px 12px 14px; }
+@container rtd (min-width: 600px) { .live-board .rt-texts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; } }
+.live-board .rt-texts section { min-width: 0; }
+.live-board .rt-texts h6, .live-board .rt-result h6 { margin: 0 0 6px; color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.live-board .rt-texts h6 .q { color: var(--ink4); font-weight: 400; }
+.live-board .rt-texts .md + h6 { margin-top: 14px; }
+.live-board .rt-texts .md { color: var(--ink2); font: var(--fs-ui)/1.5 var(--ui); overflow-wrap: anywhere; }
+.live-board .rt-msg { margin-bottom: 8px; padding-left: 10px; border-left: 2px solid var(--hair2); }
+.live-board .rt-msg .at { display: block; margin-bottom: 2px; color: var(--ink4); font: var(--fs-meta) var(--ui); }
+
+/* a workflow run */
+.live-board .rt-desc { margin: 8px 0 0; color: var(--ink3); font: var(--fs-label)/1.45 var(--ui); }
+.live-board .rt-counts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; color: var(--ink3); font: 500 var(--fs-meta) var(--ui); }
+.live-board .rt-counts .bad { color: var(--need); }
+.live-board .lb-stage .sn .rt-pt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-board .lb-stage .sn .rt-pn { flex: none; margin-left: auto; color: var(--ink4); font: 500 var(--fs-meta) var(--ui); font-variant-numeric: tabular-nums; }
+.live-board .lb-stage .sn i { flex: none; }
+.live-board .rt-idle { padding: 3px 0; color: var(--ink4); font: var(--fs-meta) var(--ui); }
+.live-board .rt-result { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--hair); }
+.live-board .rt-result pre { max-height: 240px; margin: 0; overflow: auto; color: var(--ink2); font: var(--fs-meta)/1.45 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* what an agent left in its worktree: commits, then files that open to their change */
+.live-board .rt-work { padding: 12px 12px 4px; }
+.live-board .rt-work h6 { margin: 0 0 6px; color: var(--ink3); font: 500 var(--fs-label) var(--ui); }
+.live-board .rt-work h6 .q { color: var(--ink4); font-weight: 400; }
+.live-board .rt-work .a { color: var(--ok); }
+.live-board .rt-work .d { color: var(--bad); }
+.live-board .rt-work .none { margin: 0 0 6px; color: var(--ink4); font: var(--fs-label) var(--ui); }
+.live-board .rt-work .none.base { margin-top: 6px; }
+.live-board .rt-commits, .live-board .rt-files { margin: 0 0 6px; padding: 0; list-style: none; }
+.live-board .rt-commits li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; color: var(--ink2); font: var(--fs-label) var(--ui); }
+.live-board .rt-commits code { flex: none; color: var(--ink3); font: var(--fs-meta) var(--code); }
+.live-board .rt-commits span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-board .rt-files li { border-top: 1px solid var(--hair); }
+.live-board .rt-files li:first-child { border-top: 0; }
+.live-board .rt-wf { display: flex; gap: 7px; align-items: center; width: 100%; min-height: 28px; padding: 3px 4px; border: 0; border-radius: var(--r-1); background: none; color: var(--ink2); font: var(--fs-label) var(--ui); text-align: left; cursor: pointer; }
+.live-board .rt-wf:hover { background: var(--raise); }
+.live-board .rt-wf .s { flex: none; width: 14px; color: var(--ink3); font-weight: 600; text-align: center; }
+.live-board .rt-wf .s-a, .live-board .rt-wf .s-n { color: var(--ok); }
+.live-board .rt-wf .s-d { color: var(--bad); }
+.live-board .rt-wf .p { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live-board .rt-wf .p i { color: var(--ink4); font-style: normal; }
+.live-board .rt-wf .n { flex: none; color: var(--ink4); font-size: var(--fs-meta); }
+.live-board .rt-files .minidiff { margin: 2px 0 8px; max-height: 360px; overflow: auto; }
+@media (pointer: coarse) { .live-board .rt-wf { min-height: 44px; } }
+.live-board .rt-use .c.apart { opacity: .7; padding-left: 12px; border-left: 1px solid var(--hair); }
+.live-board .rt-row .k.out.failed { color: var(--bad); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 45%, transparent); }

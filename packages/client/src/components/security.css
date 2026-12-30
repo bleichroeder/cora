@@ -1,0 +1,13 @@
+/* ---------- Settings → Updates & security, and the left nav's shield ---------- */
+.sec-ok { display: inline-flex; align-items: center; gap: 6px; color: var(--work-hi); font: var(--fs-label) var(--ui); }
+.sec-bad { display: inline-flex; align-items: center; gap: 6px; font: var(--fs-label) var(--ui); }
+.sec-bad.high { color: var(--need-hi); }
+.sec-bad.some { color: var(--think-hi); }
+.sec-npm { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.sec-counts { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font: var(--fs-label) var(--ui); }
+.sec-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font: var(--fs-label) var(--mono); }
+.sec-list li { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.sec-list li i { width: 7px; height: 7px; flex: none; border-radius: 50%; }
+.sec-list li b { color: var(--ink); font-weight: 600; flex: none; }
+.sec-list li .dim { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sec-tag { flex: none; padding: 0 6px; border-radius: var(--r-2); background: var(--line); color: var(--ink2); font-size: var(--fs-meta); }

@@ -1,0 +1,119 @@
+/** GLSL for the orbs (Cora's and each session's): the living, fluid orb. */
+
+// Ashima 3D simplex noise (MIT).
+export const NOISE = /* glsl */ `
+vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.0*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;
+  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}`;
+
+export const ORB_VS = /* glsl */ `
+varying vec3 vN; varying vec3 vV; varying vec3 vP;
+void main(){ vP=position; vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`;
+
+/** A plasma core with a lit rim. Filaments speed up and brighten with uThink; uAlert shifts it red. */
+export const ORB_FS = /* glsl */ `
+uniform vec3 uColor; uniform float uTime, uThink, uEnergy, uAlert, uVis, uNeural, uDeep;
+// lit from within (Cora's orb: a core, where sessions' are lit on their surface only)
+uniform float uCore;
+uniform vec3 uFireDir[6]; uniform float uFireAge[6];
+varying vec3 vN; varying vec3 vV; varying vec3 vP;
+${NOISE}
+void main(){
+  float facing=max(dot(normalize(vN),normalize(vV)),0.0);
+  float fr=pow(1.0-facing,2.2);
+  vec3 q=normalize(vP);
+  vec3 p=q*1.7;
+  float t=uTime*(0.22+uThink*0.95+uNeural*0.9);
+  float n=snoise(p+vec3(0.0,0.0,t))+0.5*snoise(p*2.2-vec3(t*1.4,0.0,t*0.3));
+  float fil=smoothstep(0.9,1.0,1.0-abs(sin(n*3.4+t*2.2)));
+  // thinking, made visible: a second, finer web of filaments flowing the other way, and "fires" racing along them
+  float n2=snoise(p*2.6-vec3(0.0,t*0.8,0.0));
+  float web=smoothstep(0.93,1.0,1.0-abs(sin(n2*5.0-t*3.1)))*uNeural;
+  float fire=0.0;
+  for(int i=0;i<6;i++){
+    if(uFireAge[i]<0.0||uFireAge[i]>1.0) continue;
+    float th=acos(clamp(dot(q,uFireDir[i]),-1.0,1.0));
+    fire+=exp(-pow((th-uFireAge[i]*2.6)/0.09,2.0))*(1.0-uFireAge[i])*(0.35+0.65*(fil+web));
+  }
+  vec3 base=mix(uColor,vec3(1.0,0.25,0.28),uAlert);
+  vec3 hot=mix(base,vec3(1.0),0.6);
+  vec3 col=base*(0.16+0.22*(n*0.5+0.5));
+  col+=base*fr*(2.0+uDeep*1.2);
+  col+=mix(base,vec3(1.0),0.55)*fil*(0.22+1.7*uThink);
+  col+=hot*web*1.4;
+  col+=vec3(0.85,0.95,1.0)*fire*1.6*uNeural;
+  col+=base*pow(facing,3.0)*0.3;
+  col+=base*uEnergy*0.55;
+  // a light inside it: hot toward its middle, through the fluid (its noise and filaments show against it)
+  col+=mix(base,vec3(1.0),0.4)*pow(facing,2.4)*uCore*(0.45+0.35*(n*0.5+0.5));
+  col+=hot*fil*uCore*0.35;
+  gl_FragColor=vec4(col*uVis,1.0);
+}`;
+
+/**
+ * The fluid orb's surface (vertex displacement), blended from three behaviours:
+ * thinking = a slow, heavy oobleck roll; working = ferrofluid spikes (more and taller with calls in flight, leaning
+ * toward the current target); events = jelly ripples running across the surface from where a call left or a result
+ * landed; failure = a hard shiver. Freezing (needs you) happens on the JS side by stopping uTime.
+ * Directions are in the orb's own (rotating) frame.
+ */
+export const FLUID_VS = /* glsl */ `
+uniform float uTime, uThink, uWork, uBusy, uShiver, uLean, uFerro;
+uniform vec3 uTarget;
+uniform vec3 uRipDir[6]; uniform float uRipAge[6]; uniform float uRipAmp[6];
+// reaching (Cora's card and the open session's): the surface drawn out toward uReachDir into one long smooth arm,
+// uReach times its radius long, as wide as the cap whose edge is at cos = uReachW (0: not reaching)
+uniform vec3 uReachDir; uniform float uReach, uReachW;
+varying vec3 vN; varying vec3 vV; varying vec3 vP;
+${NOISE}
+float disp(vec3 n){
+  float t=uTime;
+  float d=snoise(n*1.1+vec3(0.0,0.0,t*0.25))*0.025;
+  d+=snoise(n*1.25+vec3(t*0.18,0.0,t*0.32))*0.11*uThink*(1.0-0.6*uWork);
+  // uFerro: fewer, taller, sharper cones (the orb speaking: a ferrofluid speaker)
+  float s=snoise(n*(3.6+uBusy*0.7-uFerro*1.1)+vec3(0.0,t*0.55,0.0));
+  float lean=mix(1.0,0.35+1.25*max(dot(n,uTarget),0.0),uLean);
+  d+=pow(max(s,0.0),2.6+uFerro*1.6)*(0.22+0.08*uBusy)*(1.0+uFerro*1.3)*uWork*lean;
+  for(int i=0;i<6;i++){
+    if(uRipAge[i]<0.0||uRipAge[i]>1.2) continue;
+    float th=acos(clamp(dot(n,uRipDir[i]),-1.0,1.0));
+    d+=exp(-pow((th-uRipAge[i]*3.4)/0.22,2.0))*uRipAmp[i]*(1.0-uRipAge[i]/1.2);
+  }
+  d+=snoise(n*9.0+vec3(t*6.0))*0.05*uShiver;
+  if(uReach>0.0){ float f=smoothstep(uReachW,1.0,dot(n,uReachDir)); d+=uReach*pow(f,0.75); }
+  return d;
+}
+vec3 displaced(vec3 p){ vec3 n=normalize(p); return n*(length(p)*(1.0+disp(n))); }
+void main(){
+  vec3 p=displaced(position);
+  vec3 n=normalize(position);
+  vec3 t1=normalize(cross(n,abs(n.y)<0.99?vec3(0.0,1.0,0.0):vec3(1.0,0.0,0.0)));
+  vec3 t2=cross(n,t1);
+  float e=0.01*length(position);
+  vec3 nn=normalize(cross(displaced(position+t1*e)-p,displaced(position+t2*e)-p));
+  if(dot(nn,n)<0.0) nn=-nn;
+  vP=position;
+  vec4 mv=modelViewMatrix*vec4(p,1.0);
+  vN=normalize(normalMatrix*nn); vV=normalize(-mv.xyz);
+  gl_Position=projectionMatrix*mv;
+}`;
